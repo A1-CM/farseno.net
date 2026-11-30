@@ -6,6 +6,7 @@ use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\EnvironmentalEventController;
 use App\Http\Controllers\ForecastRecordController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\SiteAssistantController;
 use App\Http\Controllers\WeatherObservationController;
 use App\Http\Controllers\WorkspaceOverviewController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,10 @@ foreach (['product', 'platform', 'use-cases', 'pricing', 'blog', 'about', 'conta
 Route::post('/contact', [ContactSubmissionController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');
+
+Route::post('/assistant/chat', [SiteAssistantController::class, 'chat'])
+    ->middleware('throttle:10,1')
+    ->name('assistant.chat');
 
 Route::middleware('guest')->group(function (): void {
     Route::view('/login', 'welcome')->name('login');

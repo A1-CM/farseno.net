@@ -29,7 +29,9 @@ Add these environment secrets:
 | `MAIL_HOST` | SMTP server host |
 | `APP_ENV_EXTRA` | Multiline production Laravel settings not passed as dedicated workflow values |
 
-`APP_ENV_EXTRA` should contain the generated production `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `DB_PASSWORD`, SMTP username/password and sender address, and the Google OAuth client values when Google sign-in is enabled. Keep it as a GitHub secret; do not commit it. The Google callback URL is `https://farseno.net/auth/google/callback`.
+`APP_ENV_EXTRA` should contain the generated production `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `DB_PASSWORD`, SMTP username/password and sender address, and the Google OAuth client values when Google sign-in is enabled. Add `GROQ_API_KEY`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, and `TURNSTILE_HOSTNAME=farseno.net` there when configuring those services. Optional overrides are `GROQ_CHAT_MODEL` and `FARSENO_CHAT_ICON` (a public URL path such as `/images/assistant.svg`). Keep `APP_ENV_EXTRA` and all API/secret keys in GitHub secrets; do not commit them. The Google callback URL is `https://farseno.net/auth/google/callback`.
+
+Create a Cloudflare Turnstile widget for `farseno.net` and configure its site key and secret in the `production` GitHub environment. Contact submissions require successful server-side token verification whenever both keys are configured. Without both keys, the widget remains off. Add a Groq API key to enable the public assistant; it only answers from approved public Farseno information and does not access workspace records. Its icon defaults to `/favicon.svg` and can be changed with `FARSENO_CHAT_ICON`.
 
 Set the cPanel application to PHP 8.4 as well. The build workflow uses PHP 8.4 and Composer, and the project requires PHP `~8.4.1`. Confirm the cPanel web runtime and command-line PHP both use a compatible 8.4 release with the Laravel-required extensions enabled.
 

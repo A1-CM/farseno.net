@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../css/app.css';
 
@@ -341,13 +341,71 @@ function BlogPage() {
 function ContactPage() {
     const [status, setStatus] = useState('');
     const [busy, setBusy] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState('');
+    const [turnstileError, setTurnstileError] = useState('');
+    const turnstileContainer = useRef(null);
+    const turnstileWidgetId = useRef(null);
+    const turnstileSiteKey = document.getElementById('app')?.dataset.turnstileSiteKey || '';
+
+    useEffect(() => {
+        if (!turnstileSiteKey || !turnstileContainer.current) return undefined;
+
+        let disposed = false;
+        const renderWidget = () => {
+            if (disposed || !window.turnstile || !turnstileContainer.current || turnstileWidgetId.current !== null) return;
+            turnstileWidgetId.current = window.turnstile.render(turnstileContainer.current, {
+                sitekey: turnstileSiteKey,
+                theme: 'light',
+                action: 'contact',
+                callback: (token) => {
+                    setTurnstileToken(token);
+                    setTurnstileError('');
+                },
+                'expired-callback': () => setTurnstileToken(''),
+                'error-callback': () => {
+                    setTurnstileToken('');
+                    setTurnstileError('The security check could not load. Refresh the page and try again.');
+                },
+            });
+        };
+
+        let script = document.getElementById('cloudflare-turnstile-script');
+        if (!script) {
+            script = document.createElement('script');
+            script.id = 'cloudflare-turnstile-script';
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.async = true;
+            script.defer = true;
+            script.addEventListener('load', renderWidget);
+            script.addEventListener('error', () => setTurnstileError('The security check could not load. Refresh the page and try again.'), { once: true });
+            document.head.appendChild(script);
+        } else if (window.turnstile) {
+            renderWidget();
+        } else {
+            script.addEventListener('load', renderWidget, { once: true });
+        }
+
+        return () => {
+            disposed = true;
+            if (turnstileWidgetId.current !== null && window.turnstile) {
+                window.turnstile.remove(turnstileWidgetId.current);
+                turnstileWidgetId.current = null;
+            }
+        };
+    }, [turnstileSiteKey]);
 
     async function submitContact(event) {
         event.preventDefault();
         const submittedForm = event.currentTarget;
         setBusy(true);
         setStatus('');
+        if (turnstileSiteKey && !turnstileToken) {
+            setBusy(false);
+            setStatus('Please complete the security check before sending your message.');
+            return;
+        }
         const form = new FormData(submittedForm);
+        if (turnstileToken) form.set('turnstile_token', turnstileToken);
         try {
             const response = await fetch('/contact', {
                 method: 'POST',
@@ -359,11 +417,17 @@ function ContactPage() {
             });
             const result = await response.json();
             if (!response.ok) {
+                if (turnstileSiteKey && turnstileWidgetId.current !== null && window.turnstile) {
+                    setTurnstileToken('');
+                    window.turnstile.reset(turnstileWidgetId.current);
+                }
                 setStatus(result.message || 'Please check the form and try again.');
                 return;
             }
             submittedForm.reset();
             setStatus('Thanks for reaching out. Your message has been received.');
+            setTurnstileToken('');
+            if (turnstileWidgetId.current !== null && window.turnstile) window.turnstile.reset(turnstileWidgetId.current);
         } catch {
             setStatus('We could not send your message right now. Please try again shortly.');
         } finally {
@@ -382,6 +446,8 @@ function ContactPage() {
                     <label>Organization <span className="optional">OPTIONAL</span><input name="organization" autoComplete="organization" maxLength="160" /></label>
                     <label>What would you like to discuss?<textarea name="message" rows="5" required minLength="10" maxLength="5000" /></label>
                     <label className="consent-field"><input type="checkbox" name="consent" value="1" required /><span>I agree that Farseno may use these details to respond to my inquiry. Read the <a href="/privacy">privacy notice</a>.</span></label>
+                    {turnstileSiteKey && <div className="turnstile-wrap"><div ref={turnstileContainer} /><span className="turnstile-note">Protected by Cloudflare Turnstile.</span></div>}
+                    {turnstileError && <p className="form-status" role="status">{turnstileError}</p>}
                     <button className="button button-dark" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <Arrow diagonal /></button>
                     {status && <p className="form-status" role="status">{status}</p>}
                 </form>
@@ -689,26 +755,40 @@ function CookieConsent() {
 
 function FaqAssistant() {
     const [open, setOpen] = useState(false);
-    const [question, setQuestion] = useState('');
-    const [answer, setAnswer] = useState('');
+    const [message, setMessage] = useState('');
+    const [messages, setMessages] = useState([]);
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState('');
+    const chatIcon = document.getElementById('app')?.dataset.chatIcon || '/favicon.svg';
 
-    function respond(text) {
-        const normalized = text.toLowerCase();
-        setQuestion(text);
-        if (/forecast|predict|alert|satellite|station/.test(normalized)) {
-            setAnswer('Farseno helps teams organize forecast records and environmental data they provide. It does not currently generate operational forecasts, connect to live stations or satellites, or send severe-weather alerts.');
-        } else if (/price|pricing|plan|cost|checkout|pay|subscription/.test(normalized)) {
-            setAnswer('Farseno is preparing subscription options. Plan limits, prices, and checkout are not published yet. Contact the team to discuss an institutional or early-access arrangement.');
-        } else if (/account|sign.?up|register|google|login|sign.?in/.test(normalized)) {
-            setAnswer('Workspace registration is currently closed while the product is prepared. Existing accounts can sign in, and Google sign-in will appear when credentials are configured. Contact the team to request early access.');
-        } else if (/data|observation|climate|location|event|workspace/.test(normalized)) {
-            setAnswer('Farseno is a shared workspace for organizations to organize locations, weather observations, forecast records, climate datasets, and environmental events with their sources and history.');
-        } else {
-            setAnswer('I can answer questions about Farseno’s workspace, account access, and plans. For anything else, the team can help through the contact page.');
+    async function ask(question) {
+        const text = question.trim();
+        if (!text || busy) return;
+        setMessages((current) => [...current, { role: 'user', text }]);
+        setMessage('');
+        setError('');
+        setBusy(true);
+        try {
+            const response = await fetch('/assistant/chat', {
+                method: 'POST',
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                },
+                body: JSON.stringify({ message: text }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || 'The assistant is unavailable right now.');
+            setMessages((current) => [...current, { role: 'assistant', text: result.answer }]);
+        } catch (requestError) {
+            setError(requestError.message || 'The assistant is unavailable right now. Please try again or contact our team.');
+        } finally {
+            setBusy(false);
         }
     }
 
-    return <div className="faq-assistant"><button className="faq-launcher" type="button" aria-expanded={open} onClick={() => setOpen(!open)}><span>✳</span>{open ? 'Close guide' : 'Ask Farseno'}</button>{open && <section className="faq-panel" aria-label="Farseno public FAQ assistant"><div className="faq-panel-head"><div><span className="workspace-overline">FARSENO GUIDE</span><strong>How can we help?</strong></div><button type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>×</button></div><p className="faq-disclosure">Answers use published Farseno information. This guide does not access your records.</p><div className="faq-prompts"><button type="button" onClick={() => respond('Does Farseno make forecasts?')}>Does Farseno make forecasts?</button><button type="button" onClick={() => respond('What does the workspace include?')}>What can I organize?</button><button type="button" onClick={() => respond('What are the plans and pricing?')}>Plans and pricing</button></div>{question && <div className="faq-response" aria-live="polite"><strong>{question}</strong><p>{answer}</p><a href="/contact">Talk to the team ↗</a></div>}<form className="faq-input" onSubmit={(event) => { event.preventDefault(); if (question.trim()) respond(question.trim()); }}><input aria-label="Ask a question about Farseno" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about Farseno…" /><button type="submit" aria-label="Send question">↗</button></form></section>}</div>;
+    return <div className="faq-assistant"><button className="faq-launcher" type="button" aria-expanded={open} onClick={() => setOpen(!open)}><img src={chatIcon} alt="" />{open ? 'Close guide' : 'Ask Farseno'}</button>{open && <section className="faq-panel" aria-label="Farseno public FAQ assistant"><div className="faq-panel-head"><div className="faq-title"><img src={chatIcon} alt="" /><div><span className="workspace-overline">FARSENO GUIDE</span><strong>How can we help?</strong></div></div><button type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>×</button></div><p className="faq-disclosure">Answers use published Farseno information. This guide does not access your records.</p><div className="faq-prompts"><button type="button" disabled={busy} onClick={() => ask('What can I organize in Farseno Atlas?')}>What can I organize?</button><button type="button" disabled={busy} onClick={() => ask('Does Farseno provide live forecasts?')}>Does Farseno provide live forecasts?</button><button type="button" disabled={busy} onClick={() => ask('What are the plans and pricing?')}>Plans and pricing</button></div><div className="faq-messages" aria-live="polite" aria-busy={busy}>{messages.map((item, index) => <div className={`faq-message faq-message-${item.role}`} key={`${item.role}-${index}`}><span>{item.role === 'assistant' ? 'Farseno' : 'You'}</span><p>{item.text}</p></div>)}{busy && <p className="faq-thinking">Farseno is thinking…</p>}</div>{error && <p className="faq-error" role="status">{error} <a href="/contact">Contact us</a></p>}<form className="faq-input" onSubmit={(event) => { event.preventDefault(); ask(message); }}><input aria-label="Ask a question about Farseno" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Ask about Farseno…" maxLength={1200} disabled={busy} /><button type="submit" aria-label="Send question" disabled={busy || !message.trim()}>↗</button></form></section>}</div>;
 }
 
 function Footer() {

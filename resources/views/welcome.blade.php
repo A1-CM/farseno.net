@@ -12,6 +12,6 @@
         @vite(['resources/css/app.css', 'resources/js/app.jsx'])
     </head>
     <body>
-        <div id="app" data-google-auth-enabled="{{ config('services.google.client_id') ? 'true' : 'false' }}" data-registration-enabled="{{ config('farseno.registration_enabled') ? 'true' : 'false' }}"></div>
+        <div id="app" data-google-auth-enabled="{{ config('services.google.client_id') ? 'true' : 'false' }}" data-registration-enabled="{{ config('farseno.registration_enabled') ? 'true' : 'false' }}" data-turnstile-site-key="{{ config('services.turnstile.enabled') ? config('services.turnstile.site_key') : '' }}" data-chat-icon="{{ config('services.groq.chat_icon', '/favicon.svg') }}"></div>
     </body>
 </html>

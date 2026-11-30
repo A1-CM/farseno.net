@@ -34,6 +34,19 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret_key' => env('TURNSTILE_SECRET_KEY'),
+        'hostname' => env('TURNSTILE_HOSTNAME', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        'enabled' => (bool) env('TURNSTILE_SITE_KEY') && (bool) env('TURNSTILE_SECRET_KEY'),
+    ],
+
+    'groq' => [
+        'api_key' => env('GROQ_API_KEY'),
+        'chat_model' => env('GROQ_CHAT_MODEL', 'openai/gpt-oss-20b'),
+        'chat_icon' => env('FARSENO_CHAT_ICON', '/favicon.svg'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

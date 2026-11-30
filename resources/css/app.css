@@ -384,22 +384,33 @@ h1, h2, h3, p { margin-top: 0; }
 .cookie-actions button { min-height: 34px; padding: 0 10px; border: 1px solid #d7e2db; border-radius: 2px; cursor: pointer; font-size: 8px; font-weight: 700; }
 .faq-assistant { position: fixed; z-index: 45; right: 20px; bottom: 20px; }
 .faq-launcher { min-height: 43px; display: flex; align-items: center; gap: 9px; padding: 0 15px; border: 1px solid #42665b; border-radius: 24px; color: #f7faf6; background: #193a3a; box-shadow: 0 8px 26px #1028232e; cursor: pointer; font-size: 10px; font-weight: 600; }
-.faq-launcher span { color: #d4a06c; }
+.faq-launcher img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 .faq-panel { position: absolute; right: 0; bottom: 54px; width: min(365px, calc(100vw - 32px)); padding: 18px; border: 1px solid #d5e0d8; border-radius: 5px; background: #fffefa; box-shadow: 0 15px 55px #10282330; }
 .faq-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-.faq-panel-head > div { display: grid; gap: 7px; }
+.faq-title { display: flex; align-items: center; gap: 10px; }
+.faq-title > img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.faq-title > div { display: grid; gap: 7px; }
 .faq-panel-head strong { color: var(--ink); font-family: var(--serif); font-size: 21px; font-weight: 400; }
 .faq-panel-head > button { border: 0; color: #728078; background: transparent; cursor: pointer; font-size: 20px; }
 .faq-disclosure { margin: 10px 0 13px; color: #7b8981; font-size: 9px; line-height: 1.6; }
 .faq-prompts { display: grid; gap: 6px; }
 .faq-prompts button { padding: 9px 10px; border: 1px solid #e1e8e2; border-radius: 2px; color: #3d5e52; background: #f8faf7; cursor: pointer; font-size: 9px; text-align: left; }
-.faq-response { margin-top: 12px; padding: 11px; border-left: 2px solid #638c7a; background: #f3f7f2; }
-.faq-response strong { display: block; color: #41544a; font-size: 9px; }
-.faq-response p { margin: 7px 0; color: #68766f; font-size: 9px; line-height: 1.65; }
-.faq-response a { color: var(--teal-dark); font-size: 9px; }
+.faq-prompts button:disabled { opacity: .55; cursor: wait; }
+.faq-messages { display: grid; gap: 8px; max-height: 260px; overflow-y: auto; margin-top: 12px; }
+.faq-message { max-width: 92%; padding: 9px 10px; border-radius: 3px; }
+.faq-message-user { justify-self: end; color: #f7faf6; background: #28554d; }
+.faq-message-assistant { justify-self: start; color: #45574e; background: #f0f5ef; }
+.faq-message span { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.faq-message p { margin: 4px 0 0; font-size: 10px; line-height: 1.6; white-space: pre-wrap; }
+.faq-thinking, .faq-error { margin: 8px 0 0; color: #78857d; font-size: 9px; line-height: 1.6; }
+.faq-error { color: #9b483d; }
+.faq-error a { color: var(--teal-dark); }
 .faq-input { display: flex; gap: 6px; margin-top: 12px; }
 .faq-input input { min-width: 0; flex: 1; padding: 9px; border: 1px solid #dce5df; border-radius: 2px; font: inherit; font-size: 9px; }
 .faq-input button { width: 35px; border: 0; border-radius: 2px; color: white; background: #28554d; cursor: pointer; }
+.faq-input button:disabled { opacity: .5; cursor: wait; }
+.turnstile-wrap { display: grid; gap: 5px; justify-items: start; }
+.turnstile-note { color: #7b8981; font-size: 9px; }
 .cookie-secondary { color: #45615a; background: transparent; }
 .cookie-primary { color: white; border-color: var(--teal-dark) !important; background: var(--teal-dark); }
 .cookie-options { display: flex; flex-wrap: wrap; gap: 12px; margin: 11px 0; }
