@@ -10,6 +10,25 @@ const navigation = [
     ['Journal', '/blog'],
 ];
 
+const companyOffices = [
+    {
+        label: 'Sri Lanka office',
+        entity: 'Farseno Innovations (Private) Limited',
+        address: '63, Cedar Walk, Matara, Sri Lanka',
+        phone: '+94 70 128 2256',
+        telephone: '+94701282256',
+        map: '63%20Cedar%20Walk%2C%20Matara%2C%20Sri%20Lanka',
+    },
+    {
+        label: 'United States office',
+        entity: 'Farseno Innovations Inc.',
+        address: '700 Wilshire Boulevard, Suite 201, Los Angeles, CA 90017, USA',
+        phone: '+1 801 635 6889',
+        telephone: '+18016356889',
+        map: '700%20Wilshire%20Boulevard%2C%20Suite%20201%2C%20Los%20Angeles%2C%20CA%2090017',
+    },
+];
+
 function Brand({ light = false }) {
     return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home">farseno<span>.</span></a>;
 }
@@ -27,8 +46,7 @@ function Header() {
                 <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Main navigation">
                     {navigation.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
                     <a href="/about">About</a>
-                    <a className="nav-contact" href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
-                    <a className="nav-login" href="/login">Sign in</a>
+                    <a className="nav-contact" href="/product">Explore Farseno Atlas <span aria-hidden="true">↗</span></a>
                 </nav>
             </div>
         </header>
@@ -86,6 +104,10 @@ function SectionEyebrow({ children }) {
     return <p className="eyebrow"><span />{children}</p>;
 }
 
+function CompanyDetails() {
+    return <section className="company-details" aria-label="Farseno company details"><div className="company-facts"><p><span>Founder</span><strong>Inthujan Rajendran</strong></p><p><span>Founded</span><strong>13 February 2024</strong></p><p><span>Website</span><a href="https://farseno.net">farseno.net</a></p></div><div className="company-entities">{companyOffices.map((office) => <article key={office.label}><span>{office.label}</span><h3>{office.entity}</h3><p>{office.address}</p><a href={`tel:${office.telephone}`}>{office.phone}</a></article>)}</div></section>;
+}
+
 function FeatureCard({ number, title, description, href }) {
     return (
         <a className="feature-card" href={href}>
@@ -103,7 +125,7 @@ function HomePage() {
                 <section className="hero-section page-shell">
                     <div className="hero-copy">
                         <SectionEyebrow>Weather and climate workspace</SectionEyebrow>
-                        <h1>Bring your<br />climate data <em>into focus.</em></h1>
+                        <h1>Bring your<br />climate data <span className="title-accent">into focus.</span></h1>
                         <p className="hero-description">A structured place for teams to organize weather observations, follow forecast records, and understand environmental change across locations.</p>
                         <div className="hero-actions">
                             <a className="button button-dark" href="/product">Meet Farseno Atlas <Arrow diagonal /></a>
@@ -124,7 +146,7 @@ function HomePage() {
                 <section className="section section-problem page-shell">
                     <div className="section-heading">
                         <SectionEyebrow>Less fragmentation, more context</SectionEyebrow>
-                        <h2>From scattered readings<br />to a <em>shared picture.</em></h2>
+                        <h2>From scattered readings<br />to a <span className="title-accent">shared picture.</span></h2>
                     </div>
                     <div className="problem-copy">
                         <p>Weather and environmental information can live in disconnected files, tools, and teams. Farseno is being shaped to bring those records together with the location, time, and source details that make them useful.</p>
@@ -135,7 +157,7 @@ function HomePage() {
                 <section className="section feature-section">
                     <div className="page-shell">
                         <div className="feature-intro">
-                            <div><SectionEyebrow>One connected workflow</SectionEyebrow><h2>Keep the details.<br /><em>See the patterns.</em></h2></div>
+                            <div><SectionEyebrow>One connected workflow</SectionEyebrow><h2>Keep the details.<br /><span className="title-accent">See the patterns.</span></h2></div>
                             <p>Organize the records behind your environmental work, then explore them by place, period, and measurement.</p>
                         </div>
                         <div className="feature-grid">
@@ -150,7 +172,7 @@ function HomePage() {
                 <section className="section dashboard-preview page-shell">
                     <div className="preview-copy">
                         <SectionEyebrow>Designed around the work</SectionEyebrow>
-                        <h2>A dashboard with<br /><em>place and time</em> at its core.</h2>
+                        <h2>A dashboard with<br /><span className="title-accent">place and time</span> at its core.</h2>
                         <p>Compare records across locations and date ranges. See measurement summaries alongside the sources and history behind them.</p>
                         <a className="text-link" href="/platform">Explore the platform <Arrow /></a>
                         <p className="data-disclaimer">Illustrative interface preview. Values shown are sample data, not live weather readings.</p>
@@ -182,7 +204,7 @@ function HomePage() {
 
                 <section className="section audience-section">
                     <div className="page-shell audience-inner">
-                        <div><SectionEyebrow>For people working with change</SectionEyebrow><h2>Useful context for<br /><em>real-world decisions.</em></h2></div>
+                        <div><SectionEyebrow>For people working with change</SectionEyebrow><h2>Useful context for<br /><span className="title-accent">real-world decisions.</span></h2></div>
                         <div className="audience-list">
                             <a href="/use-cases#research">01 <span>Climate research</span><Arrow /></a>
                             <a href="/use-cases#agriculture">02 <span>Agriculture and planning</span><Arrow /></a>
@@ -193,7 +215,7 @@ function HomePage() {
                 </section>
 
                 <section className="section stories-section page-shell">
-                    <div className="stories-heading"><SectionEyebrow>Stories from the field</SectionEyebrow><h2>Real work deserves<br /><em>real voices.</em></h2></div>
+                    <div className="stories-heading"><SectionEyebrow>Stories from the field</SectionEyebrow><h2>Real work deserves<br /><span className="title-accent">real voices.</span></h2></div>
                     <div className="stories-empty"><span>✳</span><div><strong>Customer stories are on the way.</strong><p>We’ll share experiences from research, agriculture, and environmental teams with their approval.</p></div><a className="text-link" href="/contact">Share your use case <Arrow /></a></div>
                 </section>
 
@@ -201,7 +223,7 @@ function HomePage() {
                     <div className="technology-mark">F<span>·</span></div>
                     <div className="technology-copy">
                         <SectionEyebrow>Researching what comes next</SectionEyebrow>
-                        <h2>Exploring the future<br />of <em>weather intelligence.</em></h2>
+                        <h2>Exploring the future<br />of <span className="title-accent">weather intelligence.</span></h2>
                         <p>Farseno may explore NVIDIA Earth-2, PhysicsNeMo, CUDA, and RAPIDS as future technology options for accelerated climate data workflows and scientific modeling.</p>
                         <span className="proposal-label">PROPOSED TECHNOLOGIES · NOT CURRENTLY DEPLOYED</span>
                     </div>
@@ -221,28 +243,35 @@ function HomePage() {
 
 const pageContent = {
     '/platform': {
-        eyebrow: 'The Farseno platform', title: <>One workspace for<br /><em>weather records.</em></>, intro: 'Connect the location, measurement, source, and time details behind environmental work.',
+        eyebrow: 'The Farseno platform', title: <>One workspace for<br /><span className="title-accent">weather records.</span></>, intro: 'Connect the location, measurement, source, and time details behind environmental work.',
         sections: [
             ['locations', 'Location registry', 'Create a structured catalogue of places with coordinates, categories, and descriptions. Use location context to organize observations, forecast records, datasets, and events.'],
             ['observations', 'Weather observations', 'Maintain temperature, rainfall, wind speed, and wind direction records with units, observation times, source details, and review history.'],
             ['forecasts', 'Forecast records', 'Store forecast information by location and forecast period, with status and history. These are records managed by your team; Farseno does not currently generate operational forecasts.'],
             ['climate-data', 'Climate datasets and events', 'Organize historical measurements and environmental events by location, category, date range, and source for review and reporting.'],
+            ['governance', 'Sources, review, and history', 'Carry source references and review status with each record. Organization activity history helps teams see what changed and when.'],
+            ['access', 'Organization access', 'Keep records within an organization workspace and assign team access according to the roles available in your account.'],
         ],
     },
     '/use-cases': {
-        eyebrow: 'Use cases', title: <>Context for work<br />across <em>changing conditions.</em></>, intro: 'A shared record system can help teams make their environmental information easier to find, compare, and explain.',
+        eyebrow: 'Use cases', title: <>Context for work<br />across <span className="title-accent">changing conditions.</span></>, intro: 'A shared record system can help teams make their environmental information easier to find, compare, and explain.',
         sections: [
             ['research', 'Climate research', 'Keep measurement histories, location references, and source notes together so research teams can compare records with better context.'],
             ['agriculture', 'Agriculture and planning', 'Organize local weather observations and historical records that inform planning conversations and field reporting.'],
             ['environment', 'Environmental monitoring', 'Track environmental events and related observations over time, with records connected to the places they describe.'],
             ['infrastructure', 'Infrastructure and education', 'Give planning teams and educational programs a structured starting point for reviewing weather and climate records.'],
+            ['reporting', 'Environmental reporting', 'Prepare clearer internal summaries by keeping date ranges, locations, units, and source notes close to the information being discussed.'],
+            ['coordination', 'Multi-team coordination', 'Use a shared record structure to coordinate information across departments, projects, and partner organizations.'],
         ],
     },
     '/about': {
-        eyebrow: 'About Farseno', title: <>A more connected view<br />of <em>our environment.</em></>, intro: 'Farseno Innovations is developing a weather and climate data workspace for teams that need to organize environmental records and make their context easier to understand.',
+        eyebrow: 'About Farseno', title: <>A more connected view<br />of <span className="title-accent">our environment.</span></>, intro: 'Farseno Innovations is developing a weather and climate data workspace for teams that need to organize environmental records and make their context easier to understand.',
         sections: [
             ['purpose', 'Our purpose', 'Help organizations bring fragmented weather and environmental information into a more structured, reviewable workspace.'],
             ['approach', 'Our approach', 'Start with reliable records, clear sources, and useful historical context. Any future modeling or live data integrations will be introduced as distinct capabilities.'],
+            ['product', 'What we are building', 'Farseno Atlas is being developed to manage locations, observations, forecast records, climate datasets, measurements, events, and their activity history.'],
+            ['audiences', 'Who we serve', 'Our intended users include weather analysts, climate researchers, environmental officers, agricultural planners, data analysts, and administrators.'],
+            ['boundaries', 'What the product does not do', 'The current service is a data organization workspace, not a forecast engine. Operational predictions, live station connections, satellite feeds, and emergency alerts are outside the current product scope.'],
         ],
     },
 };
@@ -255,8 +284,10 @@ function DetailPage({ content }) {
                 {content.sections.map(([id, title, body], index) => (
                     <article id={id} className="interior-row" key={id}><span className="feature-number">0{index + 1}</span><h2>{title}</h2><p>{body}</p></article>
                 ))}
-                {content.eyebrow === 'The Farseno platform' && <article id="technology" className="interior-row"><span className="feature-number">05</span><h2>Proposed technology exploration</h2><p>NVIDIA Earth-2, PhysicsNeMo, CUDA, and RAPIDS are proposed options for future exploration. They are not part of a live forecasting service today.</p></article>}
+                {content.eyebrow === 'The Farseno platform' && <article id="technology" className="interior-row"><span className="feature-number">07</span><h2>Proposed technology exploration</h2><p>NVIDIA Earth-2, PhysicsNeMo, CUDA, and RAPIDS are proposed options for future exploration. They are not part of a live forecasting service today.</p></article>}
             </section>
+            {content.eyebrow === 'About Farseno' && <section className="company-profile page-shell"><SectionEyebrow>Company profile</SectionEyebrow><h2>Built by Farseno Innovations.</h2><CompanyDetails /></section>}
+            <section className="detail-principles page-shell"><SectionEyebrow>How we work</SectionEyebrow><div className="detail-principle-grid"><article><span>01</span><h3>Keep provenance visible</h3><p>Sources, dates, and location context should stay close to the record.</p></article><article><span>02</span><h3>Make sample status clear</h3><p>Illustrative information is labeled and kept separate from verified operational data.</p></article><article><span>03</span><h3>Build for team review</h3><p>Give teams a shared place to organize, check, and discuss records.</p></article></div></section>
             <section className="interior-cta"><div className="page-shell"><h2>Have a use case in mind?</h2><a className="button button-dark" href="/contact">Talk with our team <Arrow diagonal /></a></div></section>
         </main>
     );
@@ -282,9 +313,9 @@ function ProductPage() {
             <section className="product-hero page-shell">
                 <div className="product-hero-copy">
                     <span className="product-kicker">FARSENO ATLAS <i /> WEATHER & CLIMATE RECORDS</span>
-                    <h1>Make every<br />record <em>make sense.</em></h1>
+                    <h1>Make every<br />record <span className="title-accent">make sense.</span></h1>
                     <p>Farseno Atlas gives environmental teams one shared place to organize locations, observations, climate records, and events—with the sources and history that make the information useful.</p>
-                    <div className="product-actions"><a className="button button-dark" href="/contact">Request a conversation <Arrow diagonal /></a><a className="text-link" href="/pricing">Explore plans <Arrow /></a></div>
+                    <div className="product-actions"><a className="button button-dark" href="/register">Create workspace <Arrow diagonal /></a><a className="text-link" href="/login">Sign in <Arrow /></a></div>
                     <span className="product-access-note">A workspace for organizations working with environmental data.</span>
                 </div>
                 <div className="product-pathway" aria-label="How Farseno Atlas organizes environmental records">
@@ -298,7 +329,7 @@ function ProductPage() {
             </section>
 
             <section className="product-manifesto">
-                <div className="page-shell product-manifesto-inner"><SectionEyebrow>More than a measurement</SectionEyebrow><h2>Information becomes useful<br />when its <em>context travels with it.</em></h2><p>Atlas is built around the details teams need to find a record, understand its source, and bring it into a shared view.</p></div>
+                <div className="page-shell product-manifesto-inner"><SectionEyebrow>More than a measurement</SectionEyebrow><h2>Information becomes useful<br />when its <span className="title-accent">context travels with it.</span></h2><p>Atlas is built around the details teams need to find a record, understand its source, and bring it into a shared view.</p></div>
             </section>
 
             <section className="product-pillars page-shell">
@@ -306,12 +337,21 @@ function ProductPage() {
             </section>
 
             <section className="product-workflow">
-                <div className="page-shell product-workflow-inner"><div className="product-workflow-heading"><SectionEyebrow>A clear working rhythm</SectionEyebrow><h2>From scattered records<br />to a <em>shared picture.</em></h2><p>Keep the source material intact while making it easier for your team to work across places and time.</p></div><div className="product-capabilities">{capabilities.map(([verb, title, description], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')} / {verb}</span><div><h3>{title}</h3><p>{description}</p></div><i>↗</i></article>)}</div></div>
+                <div className="page-shell product-workflow-inner"><div className="product-workflow-heading"><SectionEyebrow>A clear working rhythm</SectionEyebrow><h2>From scattered records<br />to a <span className="title-accent">shared picture.</span></h2><p>Keep the source material intact while making it easier for your team to work across places and time.</p></div><div className="product-capabilities">{capabilities.map(([verb, title, description], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')} / {verb}</span><div><h3>{title}</h3><p>{description}</p></div><i>↗</i></article>)}</div></div>
             </section>
+
+            <section className="sample-data-section page-shell">
+                <div className="sample-data-heading"><SectionEyebrow>Illustrative sample dataset</SectionEyebrow><h2>See the record<br /><span className="title-accent">behind the summary.</span></h2><p>Example locations and readings show how Atlas keeps time, place, units, and source together. These values are fictional demonstration data, not live observations.</p><a className="text-link" href="/platform#observations">Explore record fields <Arrow /></a></div>
+                <div className="sample-data-card"><div className="sample-data-label"><span>DEMO DATA · NOT OPERATIONAL</span><strong>Regional observation log</strong></div><div className="sample-data-table"><div className="sample-row sample-row-head"><span>Location</span><span>Observed</span><span>Temp.</span><span>Rain</span><span>Source</span></div><div className="sample-row"><strong>Matara coast</strong><span>14 Jun 2026</span><span>28.4 °C</span><span>4.2 mm</span><span>Demo station A</span></div><div className="sample-row"><strong>Kandy uplands</strong><span>14 Jun 2026</span><span>23.1 °C</span><span>8.6 mm</span><span>Demo station B</span></div><div className="sample-row"><strong>Anuradhapura</strong><span>14 Jun 2026</span><span>31.0 °C</span><span>0.0 mm</span><span>Demo station C</span></div><div className="sample-table-note">All rows are fictional samples included for interface demonstration.</div></div></div>
+            </section>
+
+            <section className="technology-roadmap"><div className="page-shell technology-roadmap-inner"><div><SectionEyebrow>Future exploration</SectionEyebrow><h2>Research directions,<br /><span className="title-accent">clearly marked.</span></h2><p>Farseno may explore the NVIDIA scientific computing ecosystem as a future option for climate data workflows. No component listed here powers current forecasts.</p></div><div className="roadmap-options"><article><strong>NVIDIA Earth-2</strong><span>Potential climate-modeling foundation</span></article><article><strong>PhysicsNeMo</strong><span>Potential physics-informed modeling tools</span></article><article><strong>CUDA + RAPIDS</strong><span>Potential accelerated compute and analytics</span></article><p>PROPOSED ROADMAP · NOT CURRENTLY DEPLOYED</p></div></div></section>
+
+            <section className="product-governance page-shell"><SectionEyebrow>Governance by design</SectionEyebrow><h2>Keep information<br /><span className="title-accent">reviewable and traceable.</span></h2><div className="governance-points"><article><strong>Source detail</strong><p>Capture a source name and reference with each observation or dataset.</p></article><article><strong>Time and place</strong><p>Keep location, date range, units, and period attached to records.</p></article><article><strong>History</strong><p>Use review status and activity history to understand record changes.</p></article><article><strong>Team access</strong><p>Keep work within organization-scoped accounts and roles.</p></article></div></section>
 
             <section className="product-boundary page-shell"><div className="boundary-mark">A<span>·</span></div><div><SectionEyebrow>Grounded in the records</SectionEyebrow><h2>Clear about what Atlas does.</h2><p>Farseno Atlas organizes records your organization manages and information supplied by your team or partners. It does not currently generate operational forecasts, connect to live monitoring stations or satellites, or issue severe-weather alerts.</p></div><a className="text-link" href="/platform#forecasts">See the platform details <Arrow /></a></section>
 
-            <section className="product-cta"><div className="page-shell"><div><SectionEyebrow>Your environmental work, in context</SectionEyebrow><h2>Meet your team’s<br /><em>next shared workspace.</em></h2></div><div><a className="button button-dark" href="/contact">Talk with Farseno <Arrow diagonal /></a><a className="text-link" href="/pricing">View plan options <Arrow /></a></div></div></section>
+            <section className="product-cta"><div className="page-shell"><div><SectionEyebrow>Your environmental work, in context</SectionEyebrow><h2>Meet your team’s<br /><span className="title-accent">next shared workspace.</span></h2></div><div><a className="button button-dark" href="/register">Create workspace <Arrow diagonal /></a><a className="text-link" href="/login">Already have an account? Sign in <Arrow /></a><a className="text-link" href="/contact">Talk with Farseno <Arrow /></a></div></div></section>
         </main>
     );
 }
@@ -319,12 +359,14 @@ function ProductPage() {
 function PricingPage() {
     return (
         <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>Pricing</SectionEyebrow><h1>Plans shaped around<br /><em>your work.</em></h1><p>Farseno is preparing subscription options for teams and institutions. We’re finalizing plan limits and billing details before publishing prices.</p></section>
+            <section className="interior-hero page-shell"><SectionEyebrow>Pricing</SectionEyebrow><h1>Plans shaped around<br /><span className="title-accent">your work.</span></h1><p>Farseno is preparing subscription options for teams and institutions. We’re finalizing plan limits and billing details before publishing prices.</p></section>
             <section className="pricing-cards page-shell">
                 <article><span className="plan-label">FOR SMALL TEAMS</span><h2>Workspace</h2><p>Organize locations, observations, and environmental records in one shared space.</p><ul><li>Location and observation management</li><li>Historical filters and dashboard summaries</li><li>Role-based team access</li></ul><a href="/contact" className="button button-dark">Discuss your needs <Arrow diagonal /></a></article>
                 <article className="plan-featured"><span className="plan-label">FOR INSTITUTIONS</span><h2>Institution</h2><p>Coordinate climate data workflows across larger teams and programs.</p><ul><li>Everything in Workspace</li><li>Institutional onboarding</li><li>Expanded reporting requirements</li></ul><a href="/contact" className="button button-light">Contact us <Arrow diagonal /></a></article>
                 <p className="pricing-note">Plan names and capabilities are a draft direction. Final features, limits, and prices will be published after they are confirmed.</p>
             </section>
+            <section className="pricing-details"><div className="page-shell pricing-details-inner"><div><SectionEyebrow>Designed for teams</SectionEyebrow><h2>Clear value for<br /><span className="title-accent">environmental work.</span></h2><p>We are shaping plans around the practical work teams do: maintaining locations, organizing records, collaborating with colleagues, and preparing reliable summaries.</p></div><div className="pricing-value-list"><article><span>01</span><div><strong>Start with your locations</strong><p>Organize the places and programs your team follows.</p></div></article><article><span>02</span><div><strong>Bring records into context</strong><p>Keep dates, units, sources, and review status together.</p></div></article><article><span>03</span><div><strong>Choose a suitable team setup</strong><p>Discuss workspace size, roles, and onboarding before choosing a plan.</p></div></article></div></div></section>
+            <section className="pricing-next page-shell"><div><SectionEyebrow>Institutional conversations</SectionEyebrow><h2>Need a tailored setup?</h2><p>Tell us about your organization, data sources, and reporting needs. We can discuss early access and institutional requirements directly.</p></div><a className="button button-dark" href="/contact">Discuss your workspace <Arrow diagonal /></a></section>
         </main>
     );
 }
@@ -332,8 +374,9 @@ function PricingPage() {
 function BlogPage() {
     return (
         <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><em>weather, and place.</em></h1><p>Ideas for organizing environmental records and building better context around changing conditions.</p></section>
-            <section className="journal-empty page-shell"><span className="journal-icon">✳</span><h2>Our first field notes are in progress.</h2><p>We’ll share practical guides and perspectives here as the Farseno platform takes shape.</p><a className="text-link" href="/contact">Get in touch <Arrow /></a></section>
+            <section className="interior-hero page-shell"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><span className="title-accent">weather, and place.</span></h1><p>Ideas for organizing environmental records and building better context around changing conditions.</p></section>
+            <section className="journal-topics page-shell"><div className="journal-topics-heading"><SectionEyebrow>What we are exploring</SectionEyebrow><h2>Practical ideas for<br /><span className="title-accent">working with records.</span></h2><p>Editorial previews below describe subjects planned for future field notes. They are not published research or customer case studies.</p></div><div className="journal-topic-grid"><article><span>EDITORIAL PREVIEW · DATA PRACTICE</span><h3>What makes a weather observation useful?</h3><p>A short guide to carrying units, timestamps, location, and source notes together.</p></article><article><span>EDITORIAL PREVIEW · WORKFLOW</span><h3>Organizing climate records across teams</h3><p>Ways to create a shared structure for research, planning, and reporting.</p></article><article><span>EDITORIAL PREVIEW · GOVERNANCE</span><h3>How to label sample and verified data</h3><p>Simple practices for separating interface examples from records used in decisions.</p></article></div></section>
+            <section className="journal-cta"><div className="page-shell"><div><SectionEyebrow>Have a topic to suggest?</SectionEyebrow><h2>Share a question<br />from your work.</h2></div><a className="button button-dark" href="/contact">Suggest a topic <Arrow diagonal /></a></div></section>
         </main>
     );
 }
@@ -438,7 +481,7 @@ function ContactPage() {
     return (
         <main className="interior-page contact-page">
             <section className="contact-layout page-shell">
-                    <div className="contact-intro"><SectionEyebrow>Contact</SectionEyebrow><h1>Let’s make room<br />for <em>better context.</em></h1><p>Tell us about your team and the environmental information you work with. We’ll follow up about Farseno and your use case.</p><div className="contact-aside"><span>FARSENO INNOVATIONS</span><p>Weather and climate data workflows for organizations working with environmental change.</p></div></div>
+                    <div className="contact-intro"><SectionEyebrow>Contact</SectionEyebrow><h1>Let’s make room<br />for <span className="title-accent">better context.</span></h1><p>Tell us about your team and the environmental information you work with. We’ll follow up about Farseno and your use case.</p><div className="contact-aside"><span>FARSENO INNOVATIONS</span><p>Weather and climate data workflows for organizations working with environmental change.</p></div></div>
                 <form className="contact-form" onSubmit={submitContact}>
                     <input className="honeypot-field" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" />
                     <label>Your name<input name="name" autoComplete="name" required maxLength="120" /></label>
@@ -452,26 +495,69 @@ function ContactPage() {
                     {status && <p className="form-status" role="status">{status}</p>}
                 </form>
             </section>
+            <section className="office-section page-shell">
+                <div className="office-heading"><SectionEyebrow>Company locations</SectionEyebrow><h2>Talk with our<br /><span className="title-accent">regional teams.</span></h2><p>Contact either Farseno company by phone or send a message using the form above.</p></div>
+                <div className="office-grid">{companyOffices.map((office) => <article className="office-card" key={office.label}><div><span className="office-label">{office.label}</span><h3>{office.entity}</h3><p>{office.address}</p><a className="office-phone" href={`tel:${office.telephone}`}>{office.phone}</a><a className="office-directions" href={`https://www.google.com/maps/search/?api=1&query=${office.map}`} target="_blank" rel="noreferrer">Get directions ↗</a></div><iframe title={`Map of the ${office.label}`} src={`https://www.google.com/maps?q=${office.map}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></article>)}</div>
+            </section>
         </main>
     );
 }
 
 function LegalPage({ privacy = false }) {
+    const sections = privacy ? [
+        ['operator', 'Who operates Farseno', 'Farseno Innovations (Private) Limited is located at 63, Cedar Walk, Matara, Sri Lanka. Farseno Innovations Inc. is located at 700 Wilshire Boulevard, Suite 201, Los Angeles, CA 90017, USA. The entity responsible for a particular account or paid service will be identified in the relevant order or written agreement. Farseno was founded by Inthujan Rajendran on 13 February 2024.'],
+        ['information', 'Information we collect', 'We collect information you provide, including account name, email address, organization name, contact inquiries, and the weather, climate, location, and event records you add to an organization workspace. We also process authentication and security information such as session identifiers, request metadata, and account activity needed to operate and protect the service. Passwords are stored as password hashes, not as readable passwords.'],
+        ['use', 'How we use information', 'We use information to create and secure accounts, provide workspace features, respond to inquiries, maintain activity history, prevent abuse, troubleshoot, and meet applicable legal obligations. We do not use private workspace records to answer the public website assistant.'],
+        ['providers', 'Service providers and integrations', 'If enabled, Google sign-in sends authentication requests to Google. The contact form may use Cloudflare Turnstile to detect automated submissions; embedded office maps load from Google Maps. Public assistant questions are sent to Groq to generate an answer and are not saved as chat transcripts in the Farseno application. Avoid entering passwords, personal records, or confidential information in the public assistant. Each provider processes information under its own terms and privacy practices.'],
+        ['cookies', 'Cookies, storage, and security logs', 'The site uses session and security storage required to sign in and protect forms. Your cookie preference is saved in this browser. Optional analytics and advertising tools are not currently configured. Security logs and request metadata may be used to investigate misuse and keep the service reliable.'],
+        ['retention', 'Retention and deletion', 'We keep account and workspace information while the account or service relationship remains active, and retain contact inquiries for as long as needed to follow up and maintain business records. You can request access, correction, or deletion by contacting us through the website. Some records may need to be retained for legal, security, backup, or dispute-resolution purposes.'],
+        ['transfers', 'International processing', 'Farseno operates through companies in Sri Lanka and the United States and uses service providers that may process information in other countries. Where required, we use appropriate safeguards for international transfers and provide additional information about a specific service relationship on request.'],
+        ['rights', 'Your choices and privacy requests', 'Depending on your location and the laws that apply, you may have rights to request access to, correction of, deletion of, or a copy of your personal information, or to object to or limit certain processing. Contact us with your name, account email, and request. We may need to verify your identity before acting. You may also withdraw consent where processing is based on consent; this does not affect processing already carried out.'],
+        ['children', 'Children', 'Farseno is intended for organizational and professional use and is not designed for children. Do not submit a child’s personal information unless you are authorized to do so.'],
+        ['changes', 'Changes and contact', 'We may revise this notice as the product and its data practices change. We will post the current version here and update the date below. For a privacy question or request, use the contact form or call the company office listed on this page.'],
+    ] : [
+        ['company', 'The companies behind Farseno', 'Farseno is operated through Farseno Innovations (Private) Limited in Sri Lanka and Farseno Innovations Inc. in the United States. The contracting company for an account or paid service will be the company named in your order or written agreement. Farseno was founded by Inthujan Rajendran on 13 February 2024.'],
+        ['service', 'The service', 'Farseno Atlas is a workspace for organizing geographical locations, weather observations, forecast records supplied by users or partners, historical climate datasets, measurements, and environmental events. Features may change as the service develops. Farseno does not currently generate operational weather forecasts, connect to live monitoring stations or satellites, or issue severe-weather alerts.'],
+        ['samples', 'Demonstrations and sample information', 'Illustrative values, example locations, charts, and demonstration records are dummy data for showing how the product works. They are not verified readings or advice and must not be used for operational, safety, agricultural, investment, or other real-world decisions. Users are responsible for checking the source, quality, units, and context of information they enter.'],
+        ['accounts', 'Accounts and access', 'Registration may be closed or limited to approved organizations. You must provide accurate account details, keep your sign-in credentials secure, and tell us if you believe someone has accessed your account without authorization. You are responsible for activity performed under your account and for managing access granted to your organization members.'],
+        ['content', 'Your content and acceptable use', 'You retain your rights in information you submit. You give Farseno permission to host, process, display, back up, and transmit that information as needed to provide, secure, and support the service. Do not upload information you are not authorized to use, interfere with service security, attempt unauthorized access, or use Farseno to distribute unlawful or harmful material.'],
+        ['billing', 'Plans and payment', 'Plan names and prices are not currently finalized and public checkout is not available. No subscription fee is due unless you accept a separate order or paid plan that states the price, billing period, renewal, and cancellation terms. Any enterprise or institutional arrangement will be governed by its signed agreement.'],
+        ['ownership', 'Farseno materials', 'The Farseno name, branding, software, interface, and site materials belong to Farseno or its licensors. These terms do not transfer ownership of those materials. You may use the service and site only for their intended purposes and in accordance with these terms.'],
+        ['third-parties', 'Third-party services', 'Some functions may rely on services such as Google authentication, Google Maps, Cloudflare Turnstile, or Groq. Those services are provided under their own terms and privacy notices. Farseno is not responsible for independent third-party services outside its control.'],
+        ['disclaimers', 'No professional or emergency advice', 'Farseno is a record-management and information organization service. It is not a meteorological authority and does not replace official forecasts, emergency alerts, professional judgment, or validation by qualified personnel. The service and sample content are provided subject to applicable law; do not rely on them as the sole basis for a safety-critical decision.'],
+        ['availability', 'Availability and changes', 'We may update, suspend, or discontinue features to maintain or improve the service, protect users, or address security or legal requirements. We will make reasonable efforts to provide notice of material planned changes where practical. You may stop using the service and request account closure through our contact page.'],
+        ['law', 'Applicable agreements and law', 'Mandatory consumer and data-protection rights that apply to you remain unaffected. A signed enterprise agreement or order may identify the contracting Farseno company and applicable governing law for that service. If no separate agreement applies, contact us to identify the responsible Farseno company before entering a paid arrangement.'],
+        ['contact', 'Questions and notices', 'For questions about these terms, contact Farseno Innovations (Private) Limited at 63, Cedar Walk, Matara, Sri Lanka, or Farseno Innovations Inc. at 700 Wilshire Boulevard, Suite 201, Los Angeles, CA 90017, USA. You can also call the listed office numbers or use the contact form on farseno.net.'],
+    ];
+
     return (
-        <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>Farseno policies</SectionEyebrow><h1>{privacy ? <>Privacy <em>notice.</em></> : <>Terms of <em>service.</em></>}</h1><p>This page will contain the approved {privacy ? 'privacy notice' : 'terms of service'} before public account registration or paid subscriptions are enabled.</p></section>
-            <section className="journal-empty page-shell"><h2>Policy content is being prepared.</h2><p>We will publish the final policy text before collecting account or payment information through this site.</p><a className="text-link" href="/contact">Contact Farseno <Arrow /></a></section>
+        <main className="interior-page legal-page">
+            <section className="interior-hero page-shell"><SectionEyebrow>Farseno policies</SectionEyebrow><h1>{privacy ? <>Privacy <span className="title-accent">notice.</span></> : <>Terms of <span className="title-accent">service.</span></>}</h1><p>{privacy ? 'How Farseno collects, uses, stores, and protects information when you visit the site or use the Atlas workspace.' : 'The terms for accessing the Farseno website and organization workspace.'}</p><span className="legal-updated">Effective date: 30 November 2026 · Last updated: 30 November 2026</span></section>
+            <div className="page-shell legal-body"><nav className="legal-index" aria-label="On this page"><strong>On this page</strong>{sections.map(([id, title]) => <a href={`#${id}`} key={id}>{title}</a>)}</nav><div className="legal-sections">{sections.map(([id, title, body], index) => <section className="legal-section" id={id} key={id}><span>{String(index + 1).padStart(2, '0')}</span><div><h2>{title}</h2><p>{body}</p></div></section>)}<section className="legal-contact"><h2>Company and contact details</h2><CompanyDetails /><a className="button button-dark" href="/contact">Contact Farseno <Arrow diagonal /></a></section></div></div>
         </main>
     );
+}
+
+function AccountDetails({ register }) {
+    return <aside className="account-details"><SectionEyebrow>{register ? 'Built for shared work' : 'Workspace access'}</SectionEyebrow><h2>{register ? 'Bring your team’s records into context.' : 'Your team’s environmental records, together.'}</h2><p>Farseno Atlas keeps the location, time, source, and review history close to the data your organization manages.</p><div className="account-detail-list"><article><strong>Locations and observations</strong><span>Coordinate everyday records across your sites.</span></article><article><strong>Climate data and events</strong><span>Keep datasets, measurements, and event notes organized.</span></article><article><strong>Team context</strong><span>Use roles and activity history to support review.</span></article></div><span className="account-company-note">Farseno Innovations · Founded 13 February 2024</span></aside>;
 }
 
 function AccountPage({ register = false }) {
     const [busy, setBusy] = useState(false);
     const [status, setStatus] = useState('');
+    const [registrationPassword, setRegistrationPassword] = useState('');
     const registrationEnabled = document.getElementById('app')?.dataset.registrationEnabled === 'true';
     const googleEnabled = document.getElementById('app')?.dataset.googleAuthEnabled === 'true';
     const oauthStatus = new URLSearchParams(window.location.search).get('oauth');
     const registrationStatus = new URLSearchParams(window.location.search).get('registration');
+    const passwordChecks = [
+        registrationPassword.length >= 8,
+        /[a-z]/.test(registrationPassword) && /[A-Z]/.test(registrationPassword),
+        /\d/.test(registrationPassword),
+        /[^A-Za-z0-9]/.test(registrationPassword),
+    ];
+    const passwordStrength = registrationPassword.length === 0 ? 0 : passwordChecks.filter(Boolean).length;
+    const passwordStrengthLabel = ['', 'Needs work', 'Fair', 'Good', 'Strong'][passwordStrength];
 
     async function submitAccount(event) {
         event.preventDefault();
@@ -504,14 +590,14 @@ function AccountPage({ register = false }) {
     }
 
     if (register && !registrationEnabled) {
-        return <main className="account-page page-shell"><div className="account-card"><SectionEyebrow>Farseno workspace</SectionEyebrow><h1>Registration<br /><em>is opening soon.</em></h1><p>New workspace registration is not open yet. Contact our team to discuss early access.</p><a className="button button-dark" href="/contact">Request early access <Arrow diagonal /></a><a className="account-switch" href="/login">Already have an account? Sign in</a></div></main>;
+        return <main className="account-page page-shell"><div className="account-layout"><div className="account-card"><SectionEyebrow>Farseno workspace</SectionEyebrow><h1>Registration<br /><span className="title-accent">is opening soon.</span></h1><p>New workspace registration is not open yet. Request early access, or preview the password-strength guidance below. The preview stays in this browser and is not submitted.</p><label className="account-preview-password">Password strength preview<input type="password" autoComplete="new-password" value={registrationPassword} onChange={(event) => setRegistrationPassword(event.target.value)} /></label><div className={`password-strength password-strength-${passwordStrength}`}><div className="password-strength-track" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow={passwordStrength}><span /></div><strong>{registrationPassword ? passwordStrengthLabel : 'Choose a password'}</strong><small>Use 8+ characters with uppercase, a number, and a symbol for a stronger password.</small></div><a className="button button-dark" href="/contact">Request early access <Arrow diagonal /></a><a className="account-switch" href="/login">Already have an account? Sign in</a></div><AccountDetails register /></div></main>;
     }
 
     return (
         <main className="account-page page-shell">
-            <div className="account-card">
+            <div className="account-layout"><div className="account-card">
                 <SectionEyebrow>{register ? 'Start a workspace' : 'Welcome back'}</SectionEyebrow>
-                <h1>{register ? <>Create your<br /><em>Farseno workspace.</em></> : <>Sign in to your<br /><em>workspace.</em></>}</h1>
+                <h1>{register ? <>Create your<br /><span className="title-accent">Farseno workspace.</span></> : <>Sign in to your<br /><span className="title-accent">workspace.</span></>}</h1>
                 <p>{register ? 'Set up an organization workspace for your team’s environmental records.' : 'Continue to your organization’s weather and climate records.'}</p>
                 {oauthStatus && <p className="form-status" role="status">{oauthStatus === 'unverified' ? 'Google could not confirm this email address. Try another sign-in method.' : 'Google sign-in could not be completed. Please try again.'}</p>}
                 {registrationStatus === 'closed' && <p className="form-status" role="status">Registration is not open yet. Existing accounts can still sign in.</p>}
@@ -519,7 +605,8 @@ function AccountPage({ register = false }) {
                     {register && <label>Your name<input name="name" autoComplete="name" required maxLength="120" /></label>}
                     <label>Email address<input name="email" type="email" autoComplete="email" required maxLength="190" /></label>
                     {register && <label>Organization name<input name="organization" autoComplete="organization" required maxLength="160" /></label>}
-                    <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : undefined} /></label>
+                    <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : undefined} value={register ? registrationPassword : undefined} onChange={register ? (event) => setRegistrationPassword(event.target.value) : undefined} /></label>
+                    {register && <div className={`password-strength password-strength-${passwordStrength}`}><div className="password-strength-track" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow={passwordStrength}><span /></div><strong>{registrationPassword ? passwordStrengthLabel : 'Choose a password'}</strong><small>Use 8+ characters with uppercase, a number, and a symbol for a stronger password.</small></div>}
                     {register && <label>Confirm password<input name="password_confirmation" type="password" autoComplete="new-password" required minLength="8" /></label>}
                     {!register && <label className="remember-field"><input name="remember" type="checkbox" value="1" />Keep me signed in</label>}
                     {register && <label className="consent-field"><input type="checkbox" name="consent" value="1" required /><span>I agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Notice</a>.</span></label>}
@@ -528,7 +615,7 @@ function AccountPage({ register = false }) {
                 </form>
                 {googleEnabled && <><div className="account-divider"><span>or</span></div><a className="google-button" href="/auth/google/redirect"><span className="google-g">G</span>Continue with Google</a></>}
                 <a className="account-switch" href={register ? '/login' : '/register'}>{register ? 'Already have an account? Sign in' : 'Need a workspace? Request early access'}</a>
-            </div>
+            </div><AccountDetails register={register} /></div>
         </main>
     );
 }
@@ -790,7 +877,7 @@ function FaqAssistant() {
         }
     }
 
-    return <div className="faq-assistant"><button className="faq-launcher" type="button" aria-expanded={open} onClick={() => setOpen(!open)}><FarsenoChatIcon />{open ? 'Close guide' : 'Ask Farseno'}</button>{open && <section className="faq-panel" aria-label="Farseno public FAQ assistant"><div className="faq-panel-head"><div className="faq-title"><FarsenoChatIcon /><div><span className="workspace-overline">FARSENO GUIDE</span><strong>How can we help?</strong></div></div><button type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>×</button></div><p className="faq-disclosure">Answers use published Farseno information. This guide does not access your records.</p><div className="faq-prompts"><button type="button" disabled={busy} onClick={() => ask('What can I organize in Farseno Atlas?')}>What can I organize?</button><button type="button" disabled={busy} onClick={() => ask('Does Farseno provide live forecasts?')}>Does Farseno provide live forecasts?</button><button type="button" disabled={busy} onClick={() => ask('What are the plans and pricing?')}>Plans and pricing</button></div><div className="faq-messages" aria-live="polite" aria-busy={busy}>{messages.map((item, index) => <div className={`faq-message faq-message-${item.role}`} key={`${item.role}-${index}`}><span>{item.role === 'assistant' ? 'Farseno' : 'You'}</span><p>{item.text}</p></div>)}{busy && <p className="faq-thinking">Farseno is thinking…</p>}</div>{error && <p className="faq-error" role="status">{error} <a href="/contact">Contact us</a></p>}<form className="faq-input" onSubmit={(event) => { event.preventDefault(); ask(message); }}><input aria-label="Ask a question about Farseno" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Ask about Farseno…" maxLength={1200} disabled={busy} /><button type="submit" aria-label="Send question" disabled={busy || !message.trim()}>↗</button></form></section>}</div>;
+    return <div className="faq-assistant"><button className="faq-launcher" type="button" aria-label={open ? 'Farseno assistant open' : 'Open Farseno assistant'} title="Ask Farseno" aria-expanded={open} onClick={() => setOpen(!open)}><FarsenoChatIcon /></button>{open && <section className="faq-panel" aria-label="Farseno public FAQ assistant"><div className="faq-panel-head"><div className="faq-title"><FarsenoChatIcon /><div><span className="workspace-overline">FARSENO GUIDE</span><strong>How can we help?</strong></div></div><button type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>×</button></div><p className="faq-disclosure">Answers use published Farseno information. This guide does not access your records.</p><div className="faq-prompts"><button type="button" disabled={busy} onClick={() => ask('What can I organize in Farseno Atlas?')}>What can I organize?</button><button type="button" disabled={busy} onClick={() => ask('Does Farseno provide live forecasts?')}>Does Farseno provide live forecasts?</button><button type="button" disabled={busy} onClick={() => ask('What are the plans and pricing?')}>Plans and pricing</button></div><div className="faq-messages" aria-live="polite" aria-busy={busy}>{messages.map((item, index) => <div className={`faq-message faq-message-${item.role}`} key={`${item.role}-${index}`}><span>{item.role === 'assistant' ? 'Farseno' : 'You'}</span><p>{item.text}</p></div>)}{busy && <p className="faq-thinking">Farseno is thinking…</p>}</div>{error && <p className="faq-error" role="status">{error} <a href="/contact">Contact us</a></p>}<form className="faq-input" onSubmit={(event) => { event.preventDefault(); ask(message); }}><input aria-label="Ask a question about Farseno" value={message} onChange={(event) => setMessage(event.target.value)} placeholder="Ask about Farseno…" maxLength={1200} disabled={busy} /><button type="submit" aria-label="Send question" disabled={busy || !message.trim()}>↗</button></form></section>}</div>;
 }
 
 function Footer() {
@@ -825,7 +912,7 @@ function App() {
     else if (recordSection && recordPages[recordSection]) page = <WorkspaceRecordsPage section={recordSection} />;
     else if (path === '/privacy') page = <LegalPage privacy />;
     else if (path === '/terms') page = <LegalPage />;
-    else page = <main className="not-found page-shell"><SectionEyebrow>Page not found</SectionEyebrow><h1>Let’s find<br /><em>your way back.</em></h1><a className="button button-dark" href="/">Back to home <Arrow /></a></main>;
+    else page = <main className="not-found page-shell"><SectionEyebrow>Page not found</SectionEyebrow><h1>Let’s find<br /><span className="title-accent">your way back.</span></h1><a className="button button-dark" href="/">Back to home <Arrow /></a></main>;
 
     useEffect(() => {
         const titles = {

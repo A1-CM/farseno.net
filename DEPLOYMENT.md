@@ -43,6 +43,8 @@ Set the cPanel application to PHP 8.4 as well. The build workflow uses PHP 8.4 a
 - `.github/workflows/rollback-cpanel.yml` restores one of the retained releases. Run it manually from Actions and choose how many releases to go back.
 - Configure environment protection/review rules on GitHub's `production` environment before enabling unattended production deployments.
 
+For local or staging demonstration data, run `php artisan db:seed --class=FarsenoDemoSeeder` after migrations. It creates an isolated sample organization with fictional locations, observations, climate measurements, draft forecast records, and events. It does not create a login account or password. The public site also includes clearly labeled illustrative records; neither set represents live weather data.
+
 ## Before opening public registration or billing
 
 - Keep `FARSENO_REGISTRATION_ENABLED=false` until approved privacy and terms text is published and account onboarding is ready.
