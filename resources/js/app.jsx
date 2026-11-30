@@ -414,6 +414,8 @@ function AccountPage({ register = false }) {
 
 function DashboardPage() {
     const [viewer, setViewer] = useState(null);
+    const [overview, setOverview] = useState(null);
+    const [activity, setActivity] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -425,6 +427,15 @@ function DashboardPage() {
                     return;
                 }
                 setViewer(result.user);
+                return Promise.all([
+                    fetch('/workspace/overview', { headers: { 'Accept': 'application/json' } }).then((response) => response.ok ? response.json() : null),
+                    fetch('/workspace/activity?per_page=8', { headers: { 'Accept': 'application/json' } }).then((response) => response.ok ? response.json() : null),
+                ]);
+            })
+            .then((results) => {
+                if (!results) return;
+                setOverview(results[0]?.data ?? null);
+                setActivity(results[1]?.data ?? []);
             })
             .catch(() => setViewer(null))
             .finally(() => setLoading(false));
@@ -443,15 +454,132 @@ function DashboardPage() {
 
     return (
         <main className="workspace-page">
-            <aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a className="workspace-current" href="/dashboard">Overview</a><span className="workspace-sidebar-note">Weather records and analytics are being set up for this workspace.</span><button onClick={logout}>Sign out <Arrow diagonal /></button></aside>
+            <aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a className="workspace-current" href="/dashboard">Overview</a><span className="workspace-label">DATA RECORDS</span><a href="/workspace/locations">Locations</a><a href="/workspace/observations">Observations</a><a href="/workspace/forecasts">Forecast records</a><a href="/workspace/climate-datasets">Climate datasets</a><a href="/workspace/climate-measurements">Measurements</a><a href="/workspace/environmental-events">Environmental events</a><span className="workspace-label">HISTORY</span><a href="/workspace/activity">Activity history</a><button onClick={logout}>Sign out <Arrow diagonal /></button></aside>
             <section className="workspace-main">
-                <div className="workspace-top"><div><span className="workspace-overline">YOUR ORGANIZATION</span><strong>{loading ? 'Loading workspace…' : viewer?.organization || 'Farseno workspace'}</strong></div><div className="workspace-avatar">{viewer?.name?.slice(0, 1)?.toUpperCase() || 'F'}</div></div>
+                <div className="workspace-top"><div><span className="workspace-overline">YOUR ORGANIZATION</span><strong>{loading ? 'Loading workspace…' : overview?.organization || viewer?.organization || 'Farseno workspace'}</strong></div><div className="workspace-avatar">{viewer?.name?.slice(0, 1)?.toUpperCase() || 'F'}</div></div>
                 <div className="workspace-welcome"><SectionEyebrow>Weather and climate workspace</SectionEyebrow><h1>{viewer ? `Welcome, ${viewer.name.split(' ')[0]}.` : 'Your workspace is ready.'}</h1><p>Farseno brings your organization’s locations, weather observations, climate records, and environmental events into one place.</p></div>
-                <div className="workspace-empty"><div className="empty-mark">✳</div><div><span className="workspace-overline">GETTING STARTED</span><h2>Your weather workspace is taking shape.</h2><p>The location registry and record management tools are next. When they are available, you’ll be able to add places and organize observations here.</p></div></div>
+                <div className="workspace-stats">{[
+                    ['Active locations', overview?.counts?.locations],
+                    ['Observations', overview?.counts?.observations],
+                    ['Forecast records', overview?.counts?.forecasts],
+                    ['Climate datasets', overview?.counts?.datasets],
+                    ['Open events', overview?.counts?.events],
+                ].map(([label, count]) => <article className="workspace-stat" key={label}><span>{label}</span><strong>{count ?? '—'}</strong></article>)}</div>
+                <div className="workspace-panels">
+                    <section className="workspace-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">LATEST RECORDS</span><h2>Weather observations</h2></div><a href="/workspace/observations">View records ↗</a></div>
+                        {overview?.recent_observations?.length ? <div className="workspace-record-list">{overview.recent_observations.map((record) => <article key={record.id}><div><strong>{record.location?.name || 'Location'}</strong><span>{new Date(record.observed_at).toLocaleString()} · {record.source_name || 'Source not recorded'}</span></div><div className="workspace-record-value">{record.temperature_c != null ? `${record.temperature_c}°C` : '—'}<small>{record.review_status}</small></div></article>)}</div> : <p className="workspace-quiet">No observations yet. Add a location, then record your first reading.</p>}
+                    </section>
+                    <section className="workspace-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">TEAM HISTORY</span><h2>Recent activity</h2></div><a href="/workspace/activity">Full history ↗</a></div>
+                        {activity.length ? <div className="workspace-record-list">{activity.map((entry) => <article key={entry.id}><div><strong>{entry.summary}</strong><span>{entry.actor?.name || 'Workspace'} · {new Date(entry.occurred_at).toLocaleString()}</span></div></article>)}</div> : <p className="workspace-quiet">Changes to locations and weather records will appear here.</p>}
+                    </section>
+                </div>
                 <div className="workspace-footer"><span>{viewer?.email || ''}</span><span>Farseno · Organization data stays scoped to your workspace</span></div>
             </section>
         </main>
     );
+}
+
+const recordPages = {
+    locations: { title: 'Locations', endpoint: '/workspace/locations', fields: [['name', 'Location name'], ['category', 'Category'], ['description', 'Description', 'textarea'], ['latitude', 'Latitude', 'number'], ['longitude', 'Longitude', 'number'], ['timezone', 'Timezone']], columns: ['name', 'category', 'status', 'latitude', 'longitude'] },
+    observations: { title: 'Weather observations', endpoint: '/workspace/observations', fields: [['location_id', 'Location', 'location'], ['observed_at', 'Observed at', 'datetime'], ['temperature_c', 'Temperature °C', 'number'], ['rainfall_mm', 'Rainfall mm', 'number'], ['wind_speed_mps', 'Wind speed m/s', 'number'], ['wind_direction_degrees', 'Wind direction °', 'number'], ['source_name', 'Source'], ['source_reference', 'Source reference'], ['notes', 'Notes', 'textarea']], columns: ['observed_at', 'location.name', 'temperature_c', 'rainfall_mm', 'review_status', 'source_name'] },
+    forecasts: { title: 'Forecast records', endpoint: '/workspace/forecasts', fields: [['location_id', 'Location', 'location'], ['title', 'Title'], ['period_start', 'Period starts', 'datetime'], ['period_end', 'Period ends', 'datetime'], ['source_name', 'Source'], ['source_reference', 'Source reference'], ['summary', 'Summary', 'textarea'], ['notes', 'Notes', 'textarea']], columns: ['title', 'location.name', 'period_start', 'period_end', 'source_name', 'status'] },
+    'climate-datasets': { title: 'Climate datasets', endpoint: '/workspace/climate-datasets', fields: [['name', 'Dataset name'], ['description', 'Description', 'textarea'], ['source_name', 'Source'], ['source_reference', 'Source reference'], ['period_start', 'Period starts', 'date'], ['period_end', 'Period ends', 'date']], columns: ['name', 'source_name', 'period_start', 'period_end', 'status', 'measurements_count'] },
+    'climate-measurements': { title: 'Climate measurements', endpoint: '/workspace/climate-measurements', fields: [['dataset_id', 'Dataset', 'dataset'], ['location_id', 'Location', 'location_optional'], ['measured_at', 'Measured at', 'datetime'], ['measurement_type', 'Type', 'measurement_type'], ['value', 'Value', 'number'], ['unit', 'Unit']], columns: ['measured_at', 'dataset.name', 'location.name', 'measurement_type', 'value', 'unit'] },
+    'environmental-events': { title: 'Environmental events', endpoint: '/workspace/environmental-events', fields: [['location_id', 'Location', 'location_optional'], ['title', 'Title'], ['category', 'Category'], ['description', 'Description', 'textarea'], ['severity', 'Severity', 'severity'], ['started_at', 'Started at', 'datetime'], ['ended_at', 'Ended at', 'datetime'], ['source_name', 'Source'], ['source_reference', 'Source reference']], columns: ['title', 'category', 'location.name', 'severity', 'started_at', 'status'] },
+};
+
+function WorkspaceRecordsPage({ section }) {
+    const config = recordPages[section];
+    const [rows, setRows] = useState([]);
+    const [locations, setLocations] = useState([]);
+    const [datasets, setDatasets] = useState([]);
+    const [message, setMessage] = useState('');
+    const [busy, setBusy] = useState(false);
+
+    async function loadRows() {
+        const response = await fetch(`${config.endpoint}?per_page=50`, { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('Could not load these records.');
+        const result = await response.json();
+        setRows(result.data ?? []);
+    }
+
+    useEffect(() => {
+        Promise.all([
+            loadRows(),
+            fetch('/workspace/locations?per_page=100', { headers: { Accept: 'application/json' } }).then((response) => response.json()).then((result) => setLocations(result.data ?? [])),
+            fetch('/workspace/climate-datasets?per_page=100', { headers: { Accept: 'application/json' } }).then((response) => response.json()).then((result) => setDatasets(result.data ?? [])),
+        ]).catch((error) => setMessage(error.message));
+    }, [section]);
+
+    async function submit(event) {
+        event.preventDefault();
+        const formElement = event.currentTarget;
+        setBusy(true);
+        setMessage('');
+        const form = new FormData(event.currentTarget);
+        const payload = Object.fromEntries(form.entries());
+        for (const field of config.fields) {
+            if (field[2] === 'number' && payload[field[0]] !== '') payload[field[0]] = Number(payload[field[0]]);
+            if (payload[field[0]] === '') delete payload[field[0]];
+        }
+        try {
+            const response = await fetch(config.endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '' },
+                body: JSON.stringify(payload),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(Object.values(result.errors ?? {}).flat().join(' ') || result.message || 'Could not save this record.');
+            formElement.reset();
+            setMessage('Record saved.');
+            await loadRows();
+        } catch (error) {
+            setMessage(error.message);
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function fieldControl([name, label, kind]) {
+        const requiredFields = {
+            locations: ['name', 'category'],
+            observations: ['location_id', 'observed_at', 'source_name'],
+            forecasts: ['location_id', 'title', 'period_start', 'period_end', 'source_name', 'summary'],
+            'climate-datasets': ['name', 'source_name'],
+            'climate-measurements': ['dataset_id', 'measured_at', 'measurement_type', 'value', 'unit'],
+            'environmental-events': ['title', 'category', 'started_at'],
+        };
+        const required = requiredFields[section].includes(name);
+        if (kind === 'textarea') return <label key={name}>{label}<textarea name={name} rows="3" required={required} /></label>;
+        if (['location', 'location_optional', 'dataset', 'measurement_type', 'severity'].includes(kind)) {
+            const values = kind.startsWith('location') ? locations.map((item) => [item.id, item.name]) : kind === 'dataset' ? datasets.map((item) => [item.id, item.name]) : kind === 'measurement_type' ? ['temperature_mean', 'temperature_min', 'temperature_max', 'precipitation', 'wind_speed', 'wind_direction', 'relative_humidity', 'sea_level_pressure', 'other'].map((item) => [item, item.replaceAll('_', ' ')]) : ['unspecified', 'low', 'moderate', 'high', 'extreme'].map((item) => [item, item]);
+            return <label key={name}>{label}<select name={name} required={required}><option value="">{kind.endsWith('_optional') ? 'No location' : `Choose ${label.toLowerCase()}`}</option>{values.map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>;
+        }
+        const type = kind === 'datetime' ? 'datetime-local' : kind === 'date' ? 'date' : kind === 'number' ? 'number' : 'text';
+        return <label key={name}>{label}<input name={name} type={type} step={type === 'number' ? 'any' : undefined} required={required} /></label>;
+    }
+
+    function cell(row, path) {
+        const value = path.split('.').reduce((current, key) => current?.[key], row);
+        return value === null || value === undefined || value === '' ? '—' : String(value);
+    }
+
+    return <main className="workspace-page"><aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a href="/dashboard">Overview</a>{Object.entries(recordPages).map(([key, item]) => <a className={key === section ? 'workspace-current' : ''} href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<a href="/dashboard/activity">Activity history</a><a className="workspace-sidebar-exit" href="/">Back to site ↗</a></aside><section className="workspace-main"><div className="workspace-top"><div><span className="workspace-overline">FARSENO WORKSPACE</span><strong>{config.title}</strong></div><a href="/dashboard">Overview ↗</a></div><div className="records-heading"><SectionEyebrow>Organization records</SectionEyebrow><h1>{config.title}</h1><p>Records and sources are private to your organization. Values are stored as entered with their source details.</p></div><div className="records-layout"><form className="records-form" onSubmit={submit}><span className="workspace-overline">ADD A RECORD</span><div className="records-form-fields">{config.fields.map(fieldControl)}</div><button className="button button-dark" disabled={busy} type="submit">{busy ? 'Saving…' : 'Save record'} <Arrow /></button>{message && <p className="records-message" role="status">{message}</p>}</form><section className="records-table-wrap"><div className="workspace-panel-heading"><div><span className="workspace-overline">LATEST ENTRIES</span><h2>{rows.length} shown</h2></div><button className="records-refresh" onClick={() => loadRows().catch((error) => setMessage(error.message))}>Refresh</button></div><div className="records-table-scroll"><table className="records-table"><thead><tr>{config.columns.map((column) => <th key={column}>{column.replace('.', ' · ').replaceAll('_', ' ')}</th>)}</tr></thead><tbody>{rows.map((row) => <tr key={row.id}>{config.columns.map((column) => <td key={column}>{cell(row, column)}</td>)}</tr>)}{!rows.length && <tr><td colSpan={config.columns.length} className="records-no-data">No records have been added.</td></tr>}</tbody></table></div></section></div><div className="workspace-footer"><a href="/dashboard">← Back to overview</a><span>Organization data stays scoped to this workspace</span></div></section></main>;
+}
+
+function ActivityHistoryPage() {
+    const [entries, setEntries] = useState([]);
+    const [message, setMessage] = useState('');
+    useEffect(() => {
+        fetch('/workspace/activity?per_page=100', { headers: { Accept: 'application/json' } })
+            .then(async (response) => {
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Could not load activity history.');
+                setEntries(result.data ?? []);
+            })
+            .catch((error) => setMessage(error.message));
+    }, []);
+    return <main className="workspace-page"><aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a href="/dashboard">Overview</a>{Object.entries(recordPages).map(([key, item]) => <a href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<a className="workspace-current" href="/dashboard/activity">Activity history</a></aside><section className="workspace-main"><div className="workspace-top"><div><span className="workspace-overline">FARSENO WORKSPACE</span><strong>Activity history</strong></div><a href="/dashboard">Overview ↗</a></div><div className="records-heading"><SectionEyebrow>Organization audit trail</SectionEyebrow><h1>Activity history</h1><p>Recent additions, updates, and removals recorded for this organization.</p></div><section className="records-table-wrap"><div className="records-table-scroll"><table className="records-table"><thead><tr><th>Activity</th><th>Team member</th><th>Event</th><th>Time</th></tr></thead><tbody>{entries.map((entry) => <tr key={entry.id}><td>{entry.summary}</td><td>{entry.actor?.name || 'Workspace'}</td><td>{entry.event}</td><td>{new Date(entry.occurred_at).toLocaleString()}</td></tr>)}{!entries.length && <tr><td colSpan="4" className="records-no-data">{message || 'No activity has been recorded yet.'}</td></tr>}</tbody></table></div></section><div className="workspace-footer"><a href="/dashboard">← Back to overview</a><span>Organization data stays scoped to this workspace</span></div></section></main>;
 }
 
 function CookieConsent() {
@@ -501,6 +629,7 @@ function Footer() {
 
 function App() {
     const path = window.location.pathname.replace(/\/$/, '') || '/';
+    const recordSection = path.startsWith('/dashboard/') ? path.split('/')[2] : null;
     const detail = pageContent[path];
     let page;
 
@@ -512,6 +641,8 @@ function App() {
     else if (path === '/login') page = <AccountPage />;
     else if (path === '/register') page = <AccountPage register />;
     else if (path === '/dashboard') page = <DashboardPage />;
+    else if (path === '/dashboard/activity') page = <ActivityHistoryPage />;
+    else if (recordSection && recordPages[recordSection]) page = <WorkspaceRecordsPage section={recordSection} />;
     else if (path === '/privacy') page = <LegalPage privacy />;
     else if (path === '/terms') page = <LegalPage />;
     else page = <main className="not-found page-shell"><SectionEyebrow>Page not found</SectionEyebrow><h1>Let’s find<br /><em>your way back.</em></h1><a className="button button-dark" href="/">Back to home <Arrow /></a></main>;
@@ -534,7 +665,7 @@ function App() {
         document.title = `${titles[path] || 'Page not found'} · Farseno`;
     }, [path]);
 
-    if (path === '/dashboard') return page;
+    if (path.startsWith('/dashboard')) return page;
 
     return <><Header />{page}<Footer /><CookieConsent /></>;
 }
