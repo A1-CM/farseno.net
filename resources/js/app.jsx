@@ -1,0 +1,542 @@
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import '../css/app.css';
+
+const navigation = [
+    ['Platform', '/platform'],
+    ['Use cases', '/use-cases'],
+    ['Pricing', '/pricing'],
+    ['Journal', '/blog'],
+];
+
+function Brand({ light = false }) {
+    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home">farseno<span>.</span></a>;
+}
+
+function Header() {
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    return (
+        <header className="site-header">
+            <div className="header-inner">
+                <Brand />
+                <button className="menu-toggle" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)}>
+                    <span /><span />
+                </button>
+                <nav className={`main-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Main navigation">
+                    {navigation.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
+                    <a href="/about">About</a>
+                    <a className="nav-contact" href="/contact">Talk to our team <span aria-hidden="true">↗</span></a>
+                    <a className="nav-login" href="/login">Sign in</a>
+                </nav>
+            </div>
+        </header>
+    );
+}
+
+function Arrow({ diagonal = false }) {
+    return <span className="arrow" aria-hidden="true">{diagonal ? '↗' : '→'}</span>;
+}
+
+function ClimateGraphic() {
+    return (
+        <div className="climate-graphic" aria-label="Illustrative climate data visualization">
+            <svg className="contour-map" viewBox="0 0 620 600" role="img" aria-labelledby="map-title">
+                <title id="map-title">Illustrative topographic climate map</title>
+                <defs>
+                    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stopColor="#d1e5dd" />
+                        <stop offset="1" stopColor="#8db8aa" />
+                    </linearGradient>
+                    <clipPath id="land-shape">
+                        <path d="M315 50c91-27 183 24 203 98 15 55-17 82 6 137 25 60 3 132-53 176-43 34-86 22-128 61-38 35-102 35-139 3-43-38-37-89-91-111-58-25-94-79-71-136 17-43 57-54 64-102 8-51 48-93 99-102 39-7 69-13 110-24Z" />
+                    </clipPath>
+                </defs>
+                <path className="map-land" d="M315 50c91-27 183 24 203 98 15 55-17 82 6 137 25 60 3 132-53 176-43 34-86 22-128 61-38 35-102 35-139 3-43-38-37-89-91-111-58-25-94-79-71-136 17-43 57-54 64-102 8-51 48-93 99-102 39-7 69-13 110-24Z" />
+                <g clipPath="url(#land-shape)" className="map-lines">
+                    <path d="M-15 216C84 109 176 93 273 115s194-18 365-116" />
+                    <path d="M-28 252C69 145 179 125 279 147s204-14 372-111" />
+                    <path d="M-34 288C69 181 179 160 286 182s210-10 379-106" />
+                    <path d="M-43 324C55 217 176 198 293 219s220-5 385-100" />
+                    <path d="M-47 360C54 253 178 232 302 254s223 0 387-95" />
+                    <path d="M-55 397C43 290 171 270 309 290s235 6 391-89" />
+                    <path d="M-63 434C34 327 168 306 315 327s243 12 393-83" />
+                    <path d="M-69 472C29 364 160 343 322 363s251 18 393-77" />
+                    <path d="M-76 510C25 401 151 380 329 400s256 24 393-70" />
+                    <path d="M25 124c87 43 157 58 251 50s179-49 271-112" />
+                    <path d="M30 161c87 43 160 57 258 48s180-47 270-109" />
+                    <path d="M48 202c90 39 160 51 263 42s185-43 274-102" />
+                    <path d="M34 424c97-74 160-91 265-78 103 13 185 56 285 6" />
+                    <path d="M48 462c96-74 162-87 271-75 105 12 187 55 285 6" />
+                </g>
+                <path className="map-river" d="M173 146c39 45 18 88 57 124 47 43 92 45 108 105 9 35 44 60 88 77" />
+                <circle className="map-point point-one" cx="288" cy="235" r="8" />
+                <circle className="map-point point-two" cx="379" cy="357" r="6" />
+                <circle className="map-point point-three" cx="198" cy="390" r="5" />
+            </svg>
+            <div className="graphic-label label-observation"><span className="live-dot" /> Observation <strong>24.8°</strong><small>Matara · sample record</small></div>
+            <div className="graphic-label label-rain"><span className="rain-icon">↘</span> Rainfall <strong>18.2 mm</strong><small>Illustrative data</small></div>
+            <div className="graphic-caption">A clearer picture<br />of changing conditions.</div>
+        </div>
+    );
+}
+
+function SectionEyebrow({ children }) {
+    return <p className="eyebrow"><span />{children}</p>;
+}
+
+function FeatureCard({ number, title, description, href }) {
+    return (
+        <a className="feature-card" href={href}>
+            <span className="feature-number">{number}</span>
+            <span className="feature-content"><strong>{title}</strong><span>{description}</span></span>
+            <Arrow />
+        </a>
+    );
+}
+
+function HomePage() {
+    return (
+        <>
+            <main>
+                <section className="hero-section page-shell">
+                    <div className="hero-copy">
+                        <SectionEyebrow>Weather and climate workspace</SectionEyebrow>
+                        <h1>Bring your<br />climate data <em>into focus.</em></h1>
+                        <p className="hero-description">A structured place for teams to organize weather observations, follow forecast records, and understand environmental change across locations.</p>
+                        <div className="hero-actions">
+                            <a className="button button-dark" href="/contact">Explore Farseno <Arrow diagonal /></a>
+                            <a className="text-link" href="/platform">See how it works <Arrow /></a>
+                        </div>
+                        <p className="hero-note"><span className="note-mark">✳</span> Built for researchers, planners, and teams working with weather data.</p>
+                    </div>
+                    <ClimateGraphic />
+                </section>
+
+                <section className="trust-strip">
+                    <div className="page-shell trust-inner">
+                        <p>One workspace for environmental information</p>
+                        <span>LOCATIONS</span><i /> <span>OBSERVATIONS</span><i /> <span>CLIMATE RECORDS</span><i /> <span>EVENTS</span>
+                    </div>
+                </section>
+
+                <section className="section section-problem page-shell">
+                    <div className="section-heading">
+                        <SectionEyebrow>Less fragmentation, more context</SectionEyebrow>
+                        <h2>From scattered readings<br />to a <em>shared picture.</em></h2>
+                    </div>
+                    <div className="problem-copy">
+                        <p>Weather and environmental information can live in disconnected files, tools, and teams. Farseno is being shaped to bring those records together with the location, time, and source details that make them useful.</p>
+                        <a className="text-link" href="/use-cases">Explore use cases <Arrow /></a>
+                    </div>
+                </section>
+
+                <section className="section feature-section">
+                    <div className="page-shell">
+                        <div className="feature-intro">
+                            <div><SectionEyebrow>One connected workflow</SectionEyebrow><h2>Keep the details.<br /><em>See the patterns.</em></h2></div>
+                            <p>Organize the records behind your environmental work, then explore them by place, period, and measurement.</p>
+                        </div>
+                        <div className="feature-grid">
+                            <FeatureCard number="01" title="Map the places that matter" description="Keep locations, coordinates, categories, and descriptions together." href="/platform#locations" />
+                            <FeatureCard number="02" title="Record changing conditions" description="Maintain temperature, rainfall, and wind observations with source and time details." href="/platform#observations" />
+                            <FeatureCard number="03" title="Keep a history of forecasts" description="Organize forecast records by location, period, source, and status." href="/platform#forecasts" />
+                            <FeatureCard number="04" title="Explore climate and events" description="Bring historical measurements and environmental events into the same view." href="/platform#climate-data" />
+                        </div>
+                    </div>
+                </section>
+
+                <section className="section dashboard-preview page-shell">
+                    <div className="preview-copy">
+                        <SectionEyebrow>Designed around the work</SectionEyebrow>
+                        <h2>A dashboard with<br /><em>place and time</em> at its core.</h2>
+                        <p>Compare records across locations and date ranges. See measurement summaries alongside the sources and history behind them.</p>
+                        <a className="text-link" href="/platform">Explore the platform <Arrow /></a>
+                        <p className="data-disclaimer">Illustrative interface preview. Values shown are sample data, not live weather readings.</p>
+                    </div>
+                    <div className="dashboard-card" aria-label="Illustrative Farseno dashboard preview">
+                        <div className="dashboard-top"><div><span className="dashboard-overline">OVERVIEW · SAMPLE DATA</span><strong>Weather workspace</strong></div><button aria-label="More options">•••</button></div>
+                        <div className="dashboard-filters"><span>All locations⌄</span><span>Last 30 days⌄</span><span className="filter-mark">●</span></div>
+                        <div className="summary-grid">
+                            <div><small>Locations</small><strong>12</strong><span>Sample records</span></div>
+                            <div><small>Observations</small><strong>384</strong><span>Sample records</span></div>
+                            <div><small>Rainfall avg.</small><strong>14.6 <i>mm</i></strong><span>Illustrative</span></div>
+                        </div>
+                        <div className="chart-area">
+                            <div className="chart-title"><strong>Temperature trend</strong><span>Illustrative · °C</span></div>
+                            <div className="chart-plot">
+                                <div className="chart-y"><span>32°</span><span>28°</span><span>24°</span><span>20°</span></div>
+                                <svg viewBox="0 0 520 150" preserveAspectRatio="none" role="img" aria-label="Illustrative temperature chart">
+                                    <defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#4e9585" stopOpacity=".24" /><stop offset="1" stopColor="#4e9585" stopOpacity="0" /></linearGradient></defs>
+                                    <path className="chart-gridline" d="M0 20H520M0 56H520M0 93H520M0 130H520" />
+                                    <path className="chart-fill" d="M0 106C26 98 34 76 64 84s38 21 64 8 40-34 63-27 36 43 60 36 35-39 61-39 43 18 64 6 39-33 61-26 38 20 54 11 25-28 37-30v107H0Z" />
+                                    <path className="chart-line" d="M0 106C26 98 34 76 64 84s38 21 64 8 40-34 63-27 36 43 60 36 35-39 61-39 43 18 64 6 39-33 61-26 38 20 54 11 25-28 37-30" />
+                                </svg>
+                            </div>
+                            <div className="chart-x"><span>01 Jun</span><span>08 Jun</span><span>15 Jun</span><span>22 Jun</span><span>30 Jun</span></div>
+                        </div>
+                        <div className="dashboard-bottom"><span><i className="legend-dot" />Temperature</span><span>Updated from sample dataset</span></div>
+                    </div>
+                </section>
+
+                <section className="section audience-section">
+                    <div className="page-shell audience-inner">
+                        <div><SectionEyebrow>For people working with change</SectionEyebrow><h2>Useful context for<br /><em>real-world decisions.</em></h2></div>
+                        <div className="audience-list">
+                            <a href="/use-cases#research">01 <span>Climate research</span><Arrow /></a>
+                            <a href="/use-cases#agriculture">02 <span>Agriculture and planning</span><Arrow /></a>
+                            <a href="/use-cases#environment">03 <span>Environmental monitoring</span><Arrow /></a>
+                            <a href="/use-cases#infrastructure">04 <span>Infrastructure and education</span><Arrow /></a>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="section stories-section page-shell">
+                    <div className="stories-heading"><SectionEyebrow>Stories from the field</SectionEyebrow><h2>Real work deserves<br /><em>real voices.</em></h2></div>
+                    <div className="stories-empty"><span>✳</span><div><strong>Customer stories are on the way.</strong><p>We’ll share experiences from research, agriculture, and environmental teams with their approval.</p></div><a className="text-link" href="/contact">Share your use case <Arrow /></a></div>
+                </section>
+
+                <section className="section technology-section page-shell">
+                    <div className="technology-mark">F<span>·</span></div>
+                    <div className="technology-copy">
+                        <SectionEyebrow>Researching what comes next</SectionEyebrow>
+                        <h2>Exploring the future<br />of <em>weather intelligence.</em></h2>
+                        <p>Farseno may explore NVIDIA Earth-2, PhysicsNeMo, CUDA, and RAPIDS as future technology options for accelerated climate data workflows and scientific modeling.</p>
+                        <span className="proposal-label">PROPOSED TECHNOLOGIES · NOT CURRENTLY DEPLOYED</span>
+                    </div>
+                    <a className="text-link" href="/platform#technology">Read about our approach <Arrow /></a>
+                </section>
+
+                <section className="cta-section">
+                    <div className="page-shell cta-inner">
+                        <div><SectionEyebrow>Build a clearer picture</SectionEyebrow><h2>Let’s talk about<br />your climate data.</h2></div>
+                        <a className="button button-light" href="/contact">Contact Farseno <Arrow diagonal /></a>
+                    </div>
+                </section>
+            </main>
+        </>
+    );
+}
+
+const pageContent = {
+    '/platform': {
+        eyebrow: 'The Farseno platform', title: <>One workspace for<br /><em>weather records.</em></>, intro: 'Connect the location, measurement, source, and time details behind environmental work.',
+        sections: [
+            ['locations', 'Location registry', 'Create a structured catalogue of places with coordinates, categories, and descriptions. Use location context to organize observations, forecast records, datasets, and events.'],
+            ['observations', 'Weather observations', 'Maintain temperature, rainfall, wind speed, and wind direction records with units, observation times, source details, and review history.'],
+            ['forecasts', 'Forecast records', 'Store forecast information by location and forecast period, with status and history. These are records managed by your team; Farseno does not currently generate operational forecasts.'],
+            ['climate-data', 'Climate datasets and events', 'Organize historical measurements and environmental events by location, category, date range, and source for review and reporting.'],
+        ],
+    },
+    '/use-cases': {
+        eyebrow: 'Use cases', title: <>Context for work<br />across <em>changing conditions.</em></>, intro: 'A shared record system can help teams make their environmental information easier to find, compare, and explain.',
+        sections: [
+            ['research', 'Climate research', 'Keep measurement histories, location references, and source notes together so research teams can compare records with better context.'],
+            ['agriculture', 'Agriculture and planning', 'Organize local weather observations and historical records that inform planning conversations and field reporting.'],
+            ['environment', 'Environmental monitoring', 'Track environmental events and related observations over time, with records connected to the places they describe.'],
+            ['infrastructure', 'Infrastructure and education', 'Give planning teams and educational programs a structured starting point for reviewing weather and climate records.'],
+        ],
+    },
+    '/about': {
+        eyebrow: 'About Farseno', title: <>A more connected view<br />of <em>our environment.</em></>, intro: 'Farseno Innovations is developing a weather and climate data workspace for teams that need to organize environmental records and make their context easier to understand.',
+        sections: [
+            ['purpose', 'Our purpose', 'Help organizations bring fragmented weather and environmental information into a more structured, reviewable workspace.'],
+            ['approach', 'Our approach', 'Start with reliable records, clear sources, and useful historical context. Any future modeling or live data integrations will be introduced as distinct capabilities.'],
+        ],
+    },
+};
+
+function DetailPage({ content }) {
+    return (
+        <main className="interior-page">
+            <section className="interior-hero page-shell"><SectionEyebrow>{content.eyebrow}</SectionEyebrow><h1>{content.title}</h1><p>{content.intro}</p></section>
+            <section className="interior-sections page-shell">
+                {content.sections.map(([id, title, body], index) => (
+                    <article id={id} className="interior-row" key={id}><span className="feature-number">0{index + 1}</span><h2>{title}</h2><p>{body}</p></article>
+                ))}
+                {content.eyebrow === 'The Farseno platform' && <article id="technology" className="interior-row"><span className="feature-number">05</span><h2>Proposed technology exploration</h2><p>NVIDIA Earth-2, PhysicsNeMo, CUDA, and RAPIDS are proposed options for future exploration. They are not part of a live forecasting service today.</p></article>}
+            </section>
+            <section className="interior-cta"><div className="page-shell"><h2>Have a use case in mind?</h2><a className="button button-dark" href="/contact">Talk with our team <Arrow diagonal /></a></div></section>
+        </main>
+    );
+}
+
+function PricingPage() {
+    return (
+        <main className="interior-page">
+            <section className="interior-hero page-shell"><SectionEyebrow>Pricing</SectionEyebrow><h1>Plans shaped around<br /><em>your work.</em></h1><p>Farseno is preparing subscription options for teams and institutions. We’re finalizing plan limits and billing details before publishing prices.</p></section>
+            <section className="pricing-cards page-shell">
+                <article><span className="plan-label">FOR SMALL TEAMS</span><h2>Workspace</h2><p>Organize locations, observations, and environmental records in one shared space.</p><ul><li>Location and observation management</li><li>Historical filters and dashboard summaries</li><li>Role-based team access</li></ul><a href="/contact" className="button button-dark">Discuss your needs <Arrow diagonal /></a></article>
+                <article className="plan-featured"><span className="plan-label">FOR INSTITUTIONS</span><h2>Institution</h2><p>Coordinate climate data workflows across larger teams and programs.</p><ul><li>Everything in Workspace</li><li>Institutional onboarding</li><li>Expanded reporting requirements</li></ul><a href="/contact" className="button button-light">Contact us <Arrow diagonal /></a></article>
+                <p className="pricing-note">Plan names and capabilities are a draft direction. Final features, limits, and prices will be published after they are confirmed.</p>
+            </section>
+        </main>
+    );
+}
+
+function BlogPage() {
+    return (
+        <main className="interior-page">
+            <section className="interior-hero page-shell"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><em>weather, and place.</em></h1><p>Ideas for organizing environmental records and building better context around changing conditions.</p></section>
+            <section className="journal-empty page-shell"><span className="journal-icon">✳</span><h2>Our first field notes are in progress.</h2><p>We’ll share practical guides and perspectives here as the Farseno platform takes shape.</p><a className="text-link" href="/contact">Get in touch <Arrow /></a></section>
+        </main>
+    );
+}
+
+function ContactPage() {
+    const [status, setStatus] = useState('');
+    const [busy, setBusy] = useState(false);
+
+    async function submitContact(event) {
+        event.preventDefault();
+        const submittedForm = event.currentTarget;
+        setBusy(true);
+        setStatus('');
+        const form = new FormData(submittedForm);
+        try {
+            const response = await fetch('/contact', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                },
+                body: form,
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                setStatus(result.message || 'Please check the form and try again.');
+                return;
+            }
+            submittedForm.reset();
+            setStatus('Thanks for reaching out. Your message has been received.');
+        } catch {
+            setStatus('We could not send your message right now. Please try again shortly.');
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    return (
+        <main className="interior-page contact-page">
+            <section className="contact-layout page-shell">
+                    <div className="contact-intro"><SectionEyebrow>Contact</SectionEyebrow><h1>Let’s make room<br />for <em>better context.</em></h1><p>Tell us about your team and the environmental information you work with. We’ll follow up about Farseno and your use case.</p><div className="contact-aside"><span>FARSENO INNOVATIONS</span><p>Weather and climate data workflows for organizations working with environmental change.</p></div></div>
+                <form className="contact-form" onSubmit={submitContact}>
+                    <input className="honeypot-field" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" />
+                    <label>Your name<input name="name" autoComplete="name" required maxLength="120" /></label>
+                    <label>Work email<input name="email" type="email" autoComplete="email" required maxLength="190" /></label>
+                    <label>Organization <span className="optional">OPTIONAL</span><input name="organization" autoComplete="organization" maxLength="160" /></label>
+                    <label>What would you like to discuss?<textarea name="message" rows="5" required minLength="10" maxLength="5000" /></label>
+                    <label className="consent-field"><input type="checkbox" name="consent" value="1" required /><span>I agree that Farseno may use these details to respond to my inquiry. Read the <a href="/privacy">privacy notice</a>.</span></label>
+                    <button className="button button-dark" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send message'} <Arrow diagonal /></button>
+                    {status && <p className="form-status" role="status">{status}</p>}
+                </form>
+            </section>
+        </main>
+    );
+}
+
+function LegalPage({ privacy = false }) {
+    return (
+        <main className="interior-page">
+            <section className="interior-hero page-shell"><SectionEyebrow>Farseno policies</SectionEyebrow><h1>{privacy ? <>Privacy <em>notice.</em></> : <>Terms of <em>service.</em></>}</h1><p>This page will contain the approved {privacy ? 'privacy notice' : 'terms of service'} before public account registration or paid subscriptions are enabled.</p></section>
+            <section className="journal-empty page-shell"><h2>Policy content is being prepared.</h2><p>We will publish the final policy text before collecting account or payment information through this site.</p><a className="text-link" href="/contact">Contact Farseno <Arrow /></a></section>
+        </main>
+    );
+}
+
+function AccountPage({ register = false }) {
+    const [busy, setBusy] = useState(false);
+    const [status, setStatus] = useState('');
+    const registrationEnabled = document.getElementById('app')?.dataset.registrationEnabled === 'true';
+    const googleEnabled = document.getElementById('app')?.dataset.googleAuthEnabled === 'true';
+    const oauthStatus = new URLSearchParams(window.location.search).get('oauth');
+    const registrationStatus = new URLSearchParams(window.location.search).get('registration');
+
+    async function submitAccount(event) {
+        event.preventDefault();
+        setBusy(true);
+        setStatus('');
+        const formValues = Object.fromEntries(new FormData(event.currentTarget));
+
+        try {
+            const response = await fetch(register ? '/register' : '/login', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                },
+                body: JSON.stringify(formValues),
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                const validationMessage = result.errors ? Object.values(result.errors).flat().join(' ') : '';
+                setStatus(validationMessage || result.message || 'We could not complete sign in. Please try again.');
+                return;
+            }
+            window.location.assign(result.redirect || '/dashboard');
+        } catch {
+            setStatus('We could not reach Farseno right now. Please try again shortly.');
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    if (register && !registrationEnabled) {
+        return <main className="account-page page-shell"><div className="account-card"><SectionEyebrow>Farseno workspace</SectionEyebrow><h1>Registration<br /><em>is opening soon.</em></h1><p>New workspace registration is not open yet. Contact our team to discuss early access.</p><a className="button button-dark" href="/contact">Request early access <Arrow diagonal /></a><a className="account-switch" href="/login">Already have an account? Sign in</a></div></main>;
+    }
+
+    return (
+        <main className="account-page page-shell">
+            <div className="account-card">
+                <SectionEyebrow>{register ? 'Start a workspace' : 'Welcome back'}</SectionEyebrow>
+                <h1>{register ? <>Create your<br /><em>Farseno workspace.</em></> : <>Sign in to your<br /><em>workspace.</em></>}</h1>
+                <p>{register ? 'Set up an organization workspace for your team’s environmental records.' : 'Continue to your organization’s weather and climate records.'}</p>
+                {oauthStatus && <p className="form-status" role="status">{oauthStatus === 'unverified' ? 'Google could not confirm this email address. Try another sign-in method.' : 'Google sign-in could not be completed. Please try again.'}</p>}
+                {registrationStatus === 'closed' && <p className="form-status" role="status">Registration is not open yet. Existing accounts can still sign in.</p>}
+                <form className="account-form" onSubmit={submitAccount}>
+                    {register && <label>Your name<input name="name" autoComplete="name" required maxLength="120" /></label>}
+                    <label>Email address<input name="email" type="email" autoComplete="email" required maxLength="190" /></label>
+                    {register && <label>Organization name<input name="organization" autoComplete="organization" required maxLength="160" /></label>}
+                    <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : undefined} /></label>
+                    {register && <label>Confirm password<input name="password_confirmation" type="password" autoComplete="new-password" required minLength="8" /></label>}
+                    {!register && <label className="remember-field"><input name="remember" type="checkbox" value="1" />Keep me signed in</label>}
+                    {register && <label className="consent-field"><input type="checkbox" name="consent" value="1" required /><span>I agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Notice</a>.</span></label>}
+                    <button className="button button-dark" disabled={busy} type="submit">{busy ? 'Please wait…' : register ? 'Create workspace' : 'Sign in'} <Arrow diagonal /></button>
+                    {status && <p className="form-status" role="alert">{status}</p>}
+                </form>
+                {googleEnabled && <><div className="account-divider"><span>or</span></div><a className="google-button" href="/auth/google/redirect"><span className="google-g">G</span>Continue with Google</a></>}
+                <a className="account-switch" href={register ? '/login' : '/register'}>{register ? 'Already have an account? Sign in' : 'Need a workspace? Request early access'}</a>
+            </div>
+        </main>
+    );
+}
+
+function DashboardPage() {
+    const [viewer, setViewer] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch('/session', { headers: { 'Accept': 'application/json' } })
+            .then((response) => response.json())
+            .then((result) => {
+                if (!result.user) {
+                    window.location.assign('/login');
+                    return;
+                }
+                setViewer(result.user);
+            })
+            .catch(() => setViewer(null))
+            .finally(() => setLoading(false));
+    }, []);
+
+    async function logout() {
+        await fetch('/logout', {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                'Accept': 'application/json',
+            },
+        });
+        window.location.assign('/');
+    }
+
+    return (
+        <main className="workspace-page">
+            <aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a className="workspace-current" href="/dashboard">Overview</a><span className="workspace-sidebar-note">Weather records and analytics are being set up for this workspace.</span><button onClick={logout}>Sign out <Arrow diagonal /></button></aside>
+            <section className="workspace-main">
+                <div className="workspace-top"><div><span className="workspace-overline">YOUR ORGANIZATION</span><strong>{loading ? 'Loading workspace…' : viewer?.organization || 'Farseno workspace'}</strong></div><div className="workspace-avatar">{viewer?.name?.slice(0, 1)?.toUpperCase() || 'F'}</div></div>
+                <div className="workspace-welcome"><SectionEyebrow>Weather and climate workspace</SectionEyebrow><h1>{viewer ? `Welcome, ${viewer.name.split(' ')[0]}.` : 'Your workspace is ready.'}</h1><p>Farseno brings your organization’s locations, weather observations, climate records, and environmental events into one place.</p></div>
+                <div className="workspace-empty"><div className="empty-mark">✳</div><div><span className="workspace-overline">GETTING STARTED</span><h2>Your weather workspace is taking shape.</h2><p>The location registry and record management tools are next. When they are available, you’ll be able to add places and organize observations here.</p></div></div>
+                <div className="workspace-footer"><span>{viewer?.email || ''}</span><span>Farseno · Organization data stays scoped to your workspace</span></div>
+            </section>
+        </main>
+    );
+}
+
+function CookieConsent() {
+    const [visible, setVisible] = useState(false);
+    const [customizing, setCustomizing] = useState(false);
+    const [analytics, setAnalytics] = useState(false);
+    const [marketing, setMarketing] = useState(false);
+
+    useEffect(() => {
+        setVisible(!window.localStorage.getItem('farseno-cookie-consent'));
+    }, []);
+
+    function saveConsent(acceptOptional) {
+        const acceptEverything = acceptOptional === 'all';
+        const consent = {
+            necessary: true,
+            analytics: acceptEverything || (acceptOptional && analytics),
+            marketing: acceptEverything || (acceptOptional && marketing),
+            savedAt: new Date().toISOString(),
+        };
+        window.localStorage.setItem('farseno-cookie-consent', JSON.stringify(consent));
+        setVisible(false);
+    }
+
+    if (!visible) return null;
+
+    return (
+        <aside className="cookie-banner" aria-label="Cookie preferences">
+            <div className="cookie-copy"><span className="cookie-icon">✳</span><div><strong>Your privacy choices</strong><p>Essential storage keeps this site working. Optional analytics and marketing storage are off unless you choose them.</p>{customizing && <div className="cookie-options"><label><input type="checkbox" checked disabled />Essential <small>Always on</small></label><label><input type="checkbox" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} />Analytics</label><label><input type="checkbox" checked={marketing} onChange={(event) => setMarketing(event.target.checked)} />Marketing</label></div>}<a href="/privacy">Privacy notice</a></div></div>
+            <div className="cookie-actions"><button className="cookie-secondary" onClick={() => customizing ? saveConsent(true) : saveConsent(false)}>{customizing ? 'Save choices' : 'Essential only'}</button><button className="cookie-secondary" onClick={() => setCustomizing(!customizing)}>{customizing ? 'Back' : 'Customize'}</button><button className="cookie-primary" onClick={() => saveConsent('all')}>Accept all</button></div>
+        </aside>
+    );
+}
+
+function Footer() {
+    return (
+        <footer className="site-footer">
+            <div className="page-shell footer-main"><div className="footer-brand"><Brand light /><p>Weather and climate information,<br />with the context to make it useful.</p></div>
+                <div className="footer-column"><strong>Explore</strong><a href="/platform">Platform</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a><a href="/blog">Journal</a></div>
+                <div className="footer-column"><strong>Company</strong><a href="/about">About</a><a href="/contact">Contact</a></div>
+                <div className="footer-column"><strong>Information</strong><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button className="footer-cookie" onClick={() => { window.localStorage.removeItem('farseno-cookie-consent'); window.location.reload(); }}>Cookie settings</button></div>
+            </div>
+            <div className="page-shell footer-bottom"><span>© {new Date().getFullYear()} Farseno Innovations</span><span>Environmental records, made easier to understand.</span></div>
+        </footer>
+    );
+}
+
+function App() {
+    const path = window.location.pathname.replace(/\/$/, '') || '/';
+    const detail = pageContent[path];
+    let page;
+
+    if (path === '/') page = <HomePage />;
+    else if (detail) page = <DetailPage content={detail} />;
+    else if (path === '/pricing') page = <PricingPage />;
+    else if (path === '/blog') page = <BlogPage />;
+    else if (path === '/contact') page = <ContactPage />;
+    else if (path === '/login') page = <AccountPage />;
+    else if (path === '/register') page = <AccountPage register />;
+    else if (path === '/dashboard') page = <DashboardPage />;
+    else if (path === '/privacy') page = <LegalPage privacy />;
+    else if (path === '/terms') page = <LegalPage />;
+    else page = <main className="not-found page-shell"><SectionEyebrow>Page not found</SectionEyebrow><h1>Let’s find<br /><em>your way back.</em></h1><a className="button button-dark" href="/">Back to home <Arrow /></a></main>;
+
+    useEffect(() => {
+        const titles = {
+            '/': 'Weather & Climate Data Workspace',
+            '/platform': 'Platform',
+            '/use-cases': 'Use Cases',
+            '/pricing': 'Pricing',
+            '/blog': 'Journal',
+            '/about': 'About',
+            '/contact': 'Contact',
+            '/login': 'Sign In',
+            '/register': 'Register',
+            '/dashboard': 'Workspace',
+            '/privacy': 'Privacy Notice',
+            '/terms': 'Terms of Service',
+        };
+        document.title = `${titles[path] || 'Page not found'} · Farseno`;
+    }, [path]);
+
+    if (path === '/dashboard') return page;
+
+    return <><Header />{page}<Footer /><CookieConsent /></>;
+}
+
+createRoot(document.getElementById('app')).render(<App />);
