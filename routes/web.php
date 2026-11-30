@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\ContactSubmissionController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ContactSubmissionController;
+use App\Http\Controllers\LocationController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -26,3 +27,12 @@ Route::middleware('guest')->group(function (): void {
 Route::get('/session', [AuthController::class, 'session'])->name('session');
 Route::view('/dashboard', 'welcome')->middleware('auth')->name('dashboard');
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware('auth')->prefix('workspace')->name('workspace.')->group(function (): void {
+    Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');
+    Route::post('/locations', [LocationController::class, 'store'])->name('locations.store');
+    Route::get('/locations/{location}', [LocationController::class, 'show'])->whereNumber('location')->name('locations.show');
+    Route::put('/locations/{location}', [LocationController::class, 'update'])->whereNumber('location')->name('locations.update');
+    Route::patch('/locations/{location}', [LocationController::class, 'update'])->whereNumber('location');
+    Route::delete('/locations/{location}', [LocationController::class, 'destroy'])->whereNumber('location')->name('locations.destroy');
+});
