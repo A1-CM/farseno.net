@@ -1104,21 +1104,30 @@ function CookieConsent() {
         }
 
         const banner = document.querySelector('.cookie-banner');
-        if (!banner) return undefined;
+        const launcher = document.querySelector('.faq-launcher');
+        if (!banner || !launcher) return undefined;
 
         const updateOffset = () => {
-            const offset = Math.ceil(banner.getBoundingClientRect().height + 34);
-            document.documentElement.style.setProperty('--cookie-banner-offset', `${offset}px`);
+            document.documentElement.style.removeProperty('--cookie-banner-offset');
+            const bannerRect = banner.getBoundingClientRect();
+            const launcherRect = launcher.getBoundingClientRect();
+            const overlapsHorizontally = launcherRect.left < bannerRect.right && launcherRect.right > bannerRect.left;
+            const overlapsVertically = launcherRect.top < bannerRect.bottom && launcherRect.bottom > bannerRect.top;
+
+            if (overlapsHorizontally && overlapsVertically) {
+                const offset = Math.ceil(window.innerHeight - bannerRect.top + 14);
+                document.documentElement.style.setProperty('--cookie-banner-offset', `${offset}px`);
+            }
         };
 
         updateOffset();
-        if (typeof ResizeObserver === 'undefined') return () => document.documentElement.style.removeProperty('--cookie-banner-offset');
-
-        const observer = new ResizeObserver(updateOffset);
-        observer.observe(banner);
+        window.addEventListener('resize', updateOffset);
+        const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateOffset);
+        observer?.observe(banner);
 
         return () => {
-            observer.disconnect();
+            window.removeEventListener('resize', updateOffset);
+            observer?.disconnect();
             document.documentElement.style.removeProperty('--cookie-banner-offset');
         };
     }, [visible, customizing]);
