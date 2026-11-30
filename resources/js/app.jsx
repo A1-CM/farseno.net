@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '../css/app.css';
 
 const navigation = [
+    ['Product', '/product'],
     ['Platform', '/platform'],
     ['Use cases', '/use-cases'],
     ['Pricing', '/pricing'],
@@ -105,7 +106,7 @@ function HomePage() {
                         <h1>Bring your<br />climate data <em>into focus.</em></h1>
                         <p className="hero-description">A structured place for teams to organize weather observations, follow forecast records, and understand environmental change across locations.</p>
                         <div className="hero-actions">
-                            <a className="button button-dark" href="/contact">Explore Farseno <Arrow diagonal /></a>
+                            <a className="button button-dark" href="/product">Meet Farseno Atlas <Arrow diagonal /></a>
                             <a className="text-link" href="/platform">See how it works <Arrow /></a>
                         </div>
                         <p className="hero-note"><span className="note-mark">✳</span> Built for researchers, planners, and teams working with weather data.</p>
@@ -257,6 +258,60 @@ function DetailPage({ content }) {
                 {content.eyebrow === 'The Farseno platform' && <article id="technology" className="interior-row"><span className="feature-number">05</span><h2>Proposed technology exploration</h2><p>NVIDIA Earth-2, PhysicsNeMo, CUDA, and RAPIDS are proposed options for future exploration. They are not part of a live forecasting service today.</p></article>}
             </section>
             <section className="interior-cta"><div className="page-shell"><h2>Have a use case in mind?</h2><a className="button button-dark" href="/contact">Talk with our team <Arrow diagonal /></a></div></section>
+        </main>
+    );
+}
+
+function ProductPage() {
+    const pillars = [
+        ['01', 'Keep place and time attached', 'Connect each observation, dataset, and event to the location and period it describes.'],
+        ['02', 'Keep the source in view', 'Carry source details and review status with the record, so teams can understand where information came from.'],
+        ['03', 'Build a shared record', 'Bring field notes, historical measurements, forecast records, and environmental events into one organization workspace.'],
+    ];
+    const capabilities = [
+        ['Place', 'Location registry', 'Organize the sites your team monitors, with coordinates, categories, and descriptions.'],
+        ['Observe', 'Weather observations', 'Record temperature, rainfall, wind, source, and review history.'],
+        ['Compare', 'Climate datasets', 'Catalog historical measurements and connect them to locations and their sources.'],
+        ['Follow', 'Forecast records', 'Keep forecast information supplied by your team or partners, with period and provenance.'],
+        ['Document', 'Environmental events', 'Track categorized events over time and connect them to relevant places.'],
+        ['Understand', 'Workspace overview', 'Filter records by date and location, inspect history, and follow measured trends.'],
+    ];
+
+    return (
+        <main className="product-page">
+            <section className="product-hero page-shell">
+                <div className="product-hero-copy">
+                    <span className="product-kicker">FARSENO ATLAS <i /> WEATHER & CLIMATE RECORDS</span>
+                    <h1>Make every<br />record <em>make sense.</em></h1>
+                    <p>Farseno Atlas gives environmental teams one shared place to organize locations, observations, climate records, and events—with the sources and history that make the information useful.</p>
+                    <div className="product-actions"><a className="button button-dark" href="/contact">Request a conversation <Arrow diagonal /></a><a className="text-link" href="/pricing">Explore plans <Arrow /></a></div>
+                    <span className="product-access-note">A workspace for organizations working with environmental data.</span>
+                </div>
+                <div className="product-pathway" aria-label="How Farseno Atlas organizes environmental records">
+                    <div className="pathway-heading"><span>THE RECORD, WITH ITS CONTEXT</span><span>ATLAS / 01</span></div>
+                    <div className="pathway-line" aria-hidden="true"><i /><i /><i /></div>
+                    <article className="pathway-step"><span className="pathway-index">01</span><div><strong>Start with a place</strong><p>Location · coordinates · category</p></div><span className="pathway-symbol">⌖</span></article>
+                    <article className="pathway-step"><span className="pathway-index">02</span><div><strong>Add the record</strong><p>Measurement · time · source</p></div><span className="pathway-symbol">＋</span></article>
+                    <article className="pathway-step"><span className="pathway-index">03</span><div><strong>Keep it reviewable</strong><p>History · status · team context</p></div><span className="pathway-symbol">↗</span></article>
+                    <div className="pathway-foot"><span>ORGANIZATION WORKSPACE</span><span>PLACE <i /> TIME <i /> SOURCE</span></div>
+                </div>
+            </section>
+
+            <section className="product-manifesto">
+                <div className="page-shell product-manifesto-inner"><SectionEyebrow>More than a measurement</SectionEyebrow><h2>Information becomes useful<br />when its <em>context travels with it.</em></h2><p>Atlas is built around the details teams need to find a record, understand its source, and bring it into a shared view.</p></div>
+            </section>
+
+            <section className="product-pillars page-shell">
+                {pillars.map(([number, title, description]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}
+            </section>
+
+            <section className="product-workflow">
+                <div className="page-shell product-workflow-inner"><div className="product-workflow-heading"><SectionEyebrow>A clear working rhythm</SectionEyebrow><h2>From scattered records<br />to a <em>shared picture.</em></h2><p>Keep the source material intact while making it easier for your team to work across places and time.</p></div><div className="product-capabilities">{capabilities.map(([verb, title, description], index) => <article key={title}><span>{String(index + 1).padStart(2, '0')} / {verb}</span><div><h3>{title}</h3><p>{description}</p></div><i>↗</i></article>)}</div></div>
+            </section>
+
+            <section className="product-boundary page-shell"><div className="boundary-mark">A<span>·</span></div><div><SectionEyebrow>Grounded in the records</SectionEyebrow><h2>Clear about what Atlas does.</h2><p>Farseno Atlas organizes records your organization manages and information supplied by your team or partners. It does not currently generate operational forecasts, connect to live monitoring stations or satellites, or issue severe-weather alerts.</p></div><a className="text-link" href="/platform#forecasts">See the platform details <Arrow /></a></section>
+
+            <section className="product-cta"><div className="page-shell"><div><SectionEyebrow>Your environmental work, in context</SectionEyebrow><h2>Meet your team’s<br /><em>next shared workspace.</em></h2></div><div><a className="button button-dark" href="/contact">Talk with Farseno <Arrow diagonal /></a><a className="text-link" href="/pricing">View plan options <Arrow /></a></div></div></section>
         </main>
     );
 }
@@ -660,7 +715,7 @@ function Footer() {
     return (
         <footer className="site-footer">
             <div className="page-shell footer-main"><div className="footer-brand"><Brand light /><p>Weather and climate information,<br />with the context to make it useful.</p></div>
-                <div className="footer-column"><strong>Explore</strong><a href="/platform">Platform</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a><a href="/blog">Journal</a></div>
+                <div className="footer-column"><strong>Explore</strong><a href="/product">Farseno Atlas</a><a href="/platform">Platform</a><a href="/use-cases">Use cases</a><a href="/pricing">Pricing</a><a href="/blog">Journal</a></div>
                 <div className="footer-column"><strong>Company</strong><a href="/about">About</a><a href="/contact">Contact</a></div>
                 <div className="footer-column"><strong>Information</strong><a href="/privacy">Privacy</a><a href="/terms">Terms</a><button className="footer-cookie" onClick={() => { window.localStorage.removeItem('farseno-cookie-consent'); window.location.reload(); }}>Cookie settings</button></div>
             </div>
@@ -676,6 +731,7 @@ function App() {
     let page;
 
     if (path === '/') page = <HomePage />;
+    else if (path === '/product') page = <ProductPage />;
     else if (detail) page = <DetailPage content={detail} />;
     else if (path === '/pricing') page = <PricingPage />;
     else if (path === '/blog') page = <BlogPage />;
@@ -692,6 +748,7 @@ function App() {
     useEffect(() => {
         const titles = {
             '/': 'Weather & Climate Data Workspace',
+            '/product': 'Farseno Atlas · Product',
             '/platform': 'Platform',
             '/use-cases': 'Use Cases',
             '/pricing': 'Pricing',

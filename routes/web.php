@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-foreach (['platform', 'use-cases', 'pricing', 'blog', 'about', 'contact', 'privacy', 'terms'] as $page) {
+foreach (['product', 'platform', 'use-cases', 'pricing', 'blog', 'about', 'contact', 'privacy', 'terms'] as $page) {
     Route::view('/'.$page, 'welcome')->name($page);
 }
 
