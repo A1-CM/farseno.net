@@ -17,6 +17,10 @@ foreach (['product', 'platform', 'use-cases', 'pricing', 'blog', 'about', 'conta
     Route::view('/'.$page, 'welcome')->name($page);
 }
 
+Route::view('/blog/{slug}', 'welcome')
+    ->where('slug', '[a-z0-9-]+')
+    ->name('blog.article');
+
 Route::post('/contact', [ContactSubmissionController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('contact.store');

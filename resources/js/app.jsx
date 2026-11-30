@@ -29,6 +29,162 @@ const companyOffices = [
     },
 ];
 
+const blogArticles = {
+    'what-makes-a-weather-observation-useful': {
+        slug: 'what-makes-a-weather-observation-useful',
+        category: 'Data practice',
+        title: 'What makes a weather observation useful?',
+        summary: 'A reading becomes easier to interpret when its time, place, unit, source, and review history travel with the number.',
+        publishedAt: '30 November 2026',
+        readingTime: '6 min read',
+        takeaway: 'A useful observation is a value plus enough context for another person to understand where it came from, what it means, and how it was checked.',
+        sections: [
+            {
+                id: 'start-with-the-question',
+                heading: 'Start with the question the record should answer',
+                paragraphs: [
+                    'A temperature value on its own is difficult to use. A team may need to know whether it describes an instant reading, a daily maximum, or a monthly average. Before collecting fields, agree on the questions the record should support: comparing locations, reviewing a time period, documenting an event, or preparing a report.',
+                    'That purpose helps keep the record practical. It also prevents a common problem: collecting a number without preserving the definition that gave the number meaning.'
+                ]
+            },
+            {
+                id: 'make-time-and-place-explicit',
+                heading: 'Make time and place explicit',
+                paragraphs: [
+                    'Record when an observation was made and the time zone or convention used to interpret it. A date without a time may be sufficient for a daily summary, but it should not be treated as an hourly reading. If a value covers a period, store the period start and end rather than assigning it a single instant.',
+                    'Location deserves the same care. A place name helps a person scan a table; a stable location record and coordinates help systems distinguish similar names and support map views. Keep the descriptive label alongside the coordinates so that a coordinate pair does not become the only explanation of a site.'
+                ]
+            },
+            {
+                id: 'keep-units-and-methods-together',
+                heading: 'Keep units and methods beside the value',
+                paragraphs: [
+                    'Units should be stored with the measurement type, not left for a reader to infer from a chart. Temperature in degrees Celsius and temperature in Fahrenheit are different representations of the same kind of quantity; rainfall in millimetres is not comparable to a value in inches until the units are known.',
+                    'Where available, add useful method details: whether the value is observed or calculated, the averaging period, instrument or source method, and any transformation applied. If a detail is unknown, mark it as unknown instead of inventing a value.'
+                ]
+            },
+            {
+                id: 'preserve-source-and-review-history',
+                heading: 'Preserve the source and the review history',
+                paragraphs: [
+                    'A source name and a reference help a later reader trace a value to a file, station log, publication, or data provider. Keep the original source material where your organization is allowed to retain it, and record who imported or edited the application record when that history matters.',
+                    'A review label should say what actually happened. “Reviewed” can mean a person checked required fields; it does not automatically mean an independent measurement was confirmed. Document the check, keep corrections visible, and avoid silently replacing the original value.'
+                ]
+            },
+            {
+                id: 'a-practical-record-checklist',
+                heading: 'A practical record checklist',
+                paragraphs: [
+                    'Before a record is shared, check that its date or period, location, measurement type, value, unit, source, and review status are present and consistent. Add notes for unusual collection conditions or limitations. A second person should be able to understand the record without relying on a private conversation with the person who entered it.',
+                    'For example, a clearly marked fictional sample might read “Matara coast sample · 14 June 2026 at 06:00 Asia/Colombo · 28.4 °C · source: demonstration dataset.” The sample is not a live station reading; the labels make that boundary visible.'
+                ]
+            }
+        ]
+    },
+    'organizing-climate-records-across-teams': {
+        slug: 'organizing-climate-records-across-teams',
+        category: 'Team workflow',
+        title: 'Organizing climate records across teams',
+        summary: 'A shared structure can help researchers, planners, and analysts compare records without losing the detail behind each source.',
+        publishedAt: '30 November 2026',
+        readingTime: '7 min read',
+        takeaway: 'Start with a small shared vocabulary, keep source files traceable, and assign clear ownership for review and correction.',
+        sections: [
+            {
+                id: 'inventory-before-import',
+                heading: 'Build an inventory before importing',
+                paragraphs: [
+                    'Teams often receive information in spreadsheets, reports, station exports, and notes prepared for a particular project. Begin by listing what exists, who maintains it, the period and locations it covers, and any known limitations. This inventory can reveal duplicate files, gaps, conflicting definitions, and records that should not be combined.',
+                    'The inventory is also a useful way to agree on scope. A dataset may contain observations, calculated summaries, forecasts supplied by another organization, or planning notes. Those are related forms of information, but they should remain distinguishable.'
+                ]
+            },
+            {
+                id: 'agree-on-shared-fields',
+                heading: 'Agree on shared fields, then preserve the original',
+                paragraphs: [
+                    'Choose a common set of fields that makes records findable: location, time or period, variable, value, unit, source, and status. Define each field in plain language. For example, state whether “date” means the local observation date, a UTC timestamp, or the first day of a monthly period.',
+                    'A shared format should make records easier to compare without erasing their origins. Keep the original filename or source reference, record import details, and document any unit conversion or normalization. If two sources use different definitions, retain that distinction instead of forcing them into a misleadingly uniform value.'
+                ]
+            },
+            {
+                id: 'separate-catalogue-from-measurements',
+                heading: 'Separate dataset descriptions from measurements',
+                paragraphs: [
+                    'A dataset catalogue describes a collection: its title, provider, coverage period, update pattern, license or usage terms, and known caveats. Individual measurements hold the values and their specific times and locations. Keeping both levels clear lets a team understand the collection while still tracing a chart point to its record.',
+                    'The distinction matters when a source is updated. A new version of a file should not silently change what an older report meant. A version label, received date, or source reference can help explain which material was used for a particular analysis.'
+                ]
+            },
+            {
+                id: 'assign-review-ownership',
+                heading: 'Make review ownership visible',
+                paragraphs: [
+                    'Agree who can add records, who checks them, and who can correct or retire them. Small teams may assign several responsibilities to one person, but the responsibilities should still be clear. Record the review status and the action taken so that “complete” is not mistaken for “verified.”',
+                    'Corrections should leave an understandable history. If a unit was wrong or a date was entered incorrectly, record the correction and reason according to the organization’s process. This makes later reporting more explainable and supports handover when a project changes owners.'
+                ]
+            },
+            {
+                id: 'make-summaries-traceable',
+                heading: 'Make summaries traceable to their inputs',
+                paragraphs: [
+                    'A dashboard is most useful when a reader can move from a summary back to the locations, periods, and source records included in it. Show the filters and date range used, state the unit, and distinguish a count of records from a measured quantity. Where records are incomplete or unevenly distributed, communicate that limitation alongside the summary.',
+                    'A practical rollout can begin with one programme or region. Review the vocabulary with the people who enter and use the information, adjust the fields that cause confusion, then expand the same working rules to other teams.'
+                ]
+            }
+        ]
+    },
+    'labeling-sample-reviewed-and-operational-data': {
+        slug: 'labeling-sample-reviewed-and-operational-data',
+        category: 'Data governance',
+        title: 'Sample, reviewed, operational: label data honestly',
+        summary: 'Clear labels prevent demonstration records, checked submissions, and operational feeds from being mistaken for one another.',
+        publishedAt: '30 November 2026',
+        readingTime: '6 min read',
+        takeaway: 'Use status labels that describe a specific source or review action, and make demo data visibly fictional anywhere it appears.',
+        sections: [
+            {
+                id: 'labels-are-part-of-the-record',
+                heading: 'Treat labels as part of the record',
+                paragraphs: [
+                    'People make decisions from tables, maps, exports, and screenshots. A disclaimer hidden on another page may not travel with a copied chart. Put the status close to the record itself, and preserve it when data is exported or summarized.',
+                    'Useful labels are specific. “Fictional demo” communicates that a value exists to illustrate an interface. “Imported” describes how a record entered a system. “Reviewed” should refer to a defined check. “Operational” should only be used when a service or process is actually operating within an agreed scope.'
+                ]
+            },
+            {
+                id: 'document-demo-data',
+                heading: 'Document what a demonstration record is',
+                paragraphs: [
+                    'Sample data helps explain screens, filters, and summaries, but it can be mistaken for a real observation when it resembles an official reading. Use fictional locations or unmistakable sample names, attach a sample source label, and repeat the disclaimer in the interface where the values appear.',
+                    'Avoid using real people’s information or implying that a sample value came from an instrument. When a demo includes a date, state that the record is illustrative. Keep the demonstration dataset separate from user-managed records so a user cannot accidentally rely on it as evidence.'
+                ]
+            },
+            {
+                id: 'define-review-status',
+                heading: 'Define what “reviewed” means',
+                paragraphs: [
+                    'Review can mean checking that required fields are filled in, comparing a file against a source, confirming a unit, or asking a domain specialist to assess a value. Those checks do not provide the same assurance. Write down the review steps and show which steps were completed.',
+                    'If data has not been independently confirmed, do not let a status label suggest that it has. Keep an audit note for corrections and make clear who performed the review if that information is appropriate for the organization.'
+                ]
+            },
+            {
+                id: 'describe-operational-scope',
+                heading: 'Describe operational scope in plain language',
+                paragraphs: [
+                    'A product may organize forecast records supplied by a team without generating forecasts itself. It may store measurements without connecting to a live station. State these boundaries wherever a reader could reasonably infer a live feed, alert, or prediction service.',
+                    'For Farseno Atlas today, the product organizes environmental records managed by an organization. It does not provide live station or satellite feeds, operational forecast generation, or severe-weather alerts. Proposed research directions should be marked as future exploration, not presented as current capabilities.'
+                ]
+            },
+            {
+                id: 'design-for-context-to-travel',
+                heading: 'Design so context travels with the data',
+                paragraphs: [
+                    'Carry source, unit, time period, location, and status into charts and downloads. Give users a way to see the records behind a summary, and show when a view uses fictional demonstration material. These small choices make it easier for another person to interpret an output correctly after it leaves the original screen.',
+                    'Clear labels are not a substitute for good data practices, but they are an important part of them. They help teams explain what they have, what they checked, and what remains uncertain.'
+                ]
+            }
+        ]
+    }
+};
+
 function Brand({ light = false }) {
     return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home">farseno<span>.</span></a>;
 }
@@ -372,11 +528,33 @@ function PricingPage() {
 }
 
 function BlogPage() {
+    const articles = Object.values(blogArticles);
+
     return (
         <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><span className="title-accent">weather, and place.</span></h1><p>Ideas for organizing environmental records and building better context around changing conditions.</p></section>
-            <section className="journal-topics page-shell"><div className="journal-topics-heading"><SectionEyebrow>What we are exploring</SectionEyebrow><h2>Practical ideas for<br /><span className="title-accent">working with records.</span></h2><p>Editorial previews below describe subjects planned for future field notes. They are not published research or customer case studies.</p></div><div className="journal-topic-grid"><article><span>EDITORIAL PREVIEW · DATA PRACTICE</span><h3>What makes a weather observation useful?</h3><p>A short guide to carrying units, timestamps, location, and source notes together.</p></article><article><span>EDITORIAL PREVIEW · WORKFLOW</span><h3>Organizing climate records across teams</h3><p>Ways to create a shared structure for research, planning, and reporting.</p></article><article><span>EDITORIAL PREVIEW · GOVERNANCE</span><h3>How to label sample and verified data</h3><p>Simple practices for separating interface examples from records used in decisions.</p></article></div></section>
-            <section className="journal-cta"><div className="page-shell"><div><SectionEyebrow>Have a topic to suggest?</SectionEyebrow><h2>Share a question<br />from your work.</h2></div><a className="button button-dark" href="/contact">Suggest a topic <Arrow diagonal /></a></div></section>
+            <section className="interior-hero page-shell"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><span className="title-accent">weather, and place.</span></h1><p>Practical guides to organizing environmental records, working across teams, and keeping the context behind a climate data point in view.</p></section>
+            <section className="journal-topics page-shell"><div className="journal-topics-heading"><SectionEyebrow>Field notes and guides</SectionEyebrow><h2>Ideas for more<br /><span className="title-accent">useful records.</span></h2><p>Clear, practical writing for the people who collect, manage, review, and use weather and climate information.</p><span className="journal-editorial-note">Farseno editorial · 30 November 2026</span></div><div className="journal-topic-grid">{articles.map((article, index) => <article className="journal-article-card" key={article.slug}><div className="journal-card-meta"><span>{article.category}</span><span>{article.readingTime}</span></div><span className="journal-card-number">0{index + 1}</span><h3><a href={`/blog/${article.slug}`}>{article.title}</a></h3><p>{article.summary}</p><a className="journal-read-link" href={`/blog/${article.slug}`}>Read the article <Arrow /></a></article>)}</div></section>
+            <section className="journal-cta"><div className="page-shell"><div><SectionEyebrow>Have a topic to suggest?</SectionEyebrow><h2>Share a question<br />from your work.</h2><p>We welcome practical questions about record quality, environmental data workflows, and responsible reporting.</p></div><a className="button button-dark" href="/contact">Suggest a topic <Arrow diagonal /></a></div></section>
+        </main>
+    );
+}
+
+function BlogArticlePage({ article }) {
+    const related = Object.values(blogArticles).filter((item) => item.slug !== article.slug).slice(0, 2);
+
+    return (
+        <main className="interior-page journal-article-page">
+            <nav className="page-shell journal-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Journal</a><span>/</span><span>{article.category}</span></nav>
+            <header className="page-shell journal-article-header"><SectionEyebrow>{article.category}</SectionEyebrow><h1>{article.title}</h1><p>{article.summary}</p><div className="journal-article-meta"><span>Farseno Editorial</span><span>{article.publishedAt}</span><span>{article.readingTime}</span></div></header>
+            <div className="page-shell journal-article-layout">
+                <article className="journal-article-body">
+                    {article.sections.map((section) => <section className="journal-article-section" id={section.id} key={section.id}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>)}
+                    <aside className="journal-takeaway"><span>In brief</span><p>{article.takeaway}</p></aside>
+                    <div className="journal-article-end"><span>Farseno Journal</span><p>Farseno Atlas organizes records supplied or managed by your team. It does not currently provide live station or satellite feeds, operational forecast generation, or severe-weather alerts.</p><a className="text-link" href="/product">Explore Farseno Atlas <Arrow /></a></div>
+                </article>
+                <aside className="journal-article-aside"><strong>In this article</strong>{article.sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.heading}</a>)}<div className="journal-aside-note"><span>About this guide</span><p>These articles share practical data-management guidance, not meteorological forecasts or customer case studies.</p></div></aside>
+            </div>
+            <section className="journal-related page-shell"><div className="journal-related-heading"><SectionEyebrow>Keep reading</SectionEyebrow><h2>More from<br /><span className="title-accent">the journal.</span></h2></div><div className="journal-related-grid">{related.map((item) => <article key={item.slug}><span>{item.category} · {item.readingTime}</span><h3><a href={`/blog/${item.slug}`}>{item.title}</a></h3><p>{item.summary}</p><a className="journal-read-link" href={`/blog/${item.slug}`}>Read the article <Arrow /></a></article>)}</div></section>
         </main>
     );
 }
@@ -822,6 +1000,32 @@ function CookieConsent() {
         setVisible(!window.localStorage.getItem('farseno-cookie-consent'));
     }, []);
 
+    useEffect(() => {
+        if (!visible) {
+            document.documentElement.style.removeProperty('--cookie-banner-offset');
+            return undefined;
+        }
+
+        const banner = document.querySelector('.cookie-banner');
+        if (!banner) return undefined;
+
+        const updateOffset = () => {
+            const offset = Math.ceil(banner.getBoundingClientRect().height + 34);
+            document.documentElement.style.setProperty('--cookie-banner-offset', `${offset}px`);
+        };
+
+        updateOffset();
+        if (typeof ResizeObserver === 'undefined') return () => document.documentElement.style.removeProperty('--cookie-banner-offset');
+
+        const observer = new ResizeObserver(updateOffset);
+        observer.observe(banner);
+
+        return () => {
+            observer.disconnect();
+            document.documentElement.style.removeProperty('--cookie-banner-offset');
+        };
+    }, [visible, customizing]);
+
     function saveConsent(acceptOptional) {
         const acceptEverything = acceptOptional === 'all';
         const consent = {
@@ -897,6 +1101,7 @@ function App() {
     const path = window.location.pathname.replace(/\/$/, '') || '/';
     const recordSection = path.startsWith('/dashboard/') ? path.split('/')[2] : null;
     const detail = pageContent[path];
+    const article = path.startsWith('/blog/') ? blogArticles[path.slice('/blog/'.length)] : null;
     let page;
 
     if (path === '/') page = <HomePage />;
@@ -904,6 +1109,7 @@ function App() {
     else if (detail) page = <DetailPage content={detail} />;
     else if (path === '/pricing') page = <PricingPage />;
     else if (path === '/blog') page = <BlogPage />;
+    else if (article) page = <BlogArticlePage article={article} />;
     else if (path === '/contact') page = <ContactPage />;
     else if (path === '/login') page = <AccountPage />;
     else if (path === '/register') page = <AccountPage register />;
@@ -930,8 +1136,8 @@ function App() {
             '/privacy': 'Privacy Notice',
             '/terms': 'Terms of Service',
         };
-        document.title = `${titles[path] || 'Page not found'} · Farseno`;
-    }, [path]);
+        document.title = `${titles[path] || article?.title || 'Page not found'} · Farseno`;
+    }, [path, article]);
 
     if (path.startsWith('/dashboard')) return page;
 
