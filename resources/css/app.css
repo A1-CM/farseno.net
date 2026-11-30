@@ -384,11 +384,11 @@ h1, h2, h3, p { margin-top: 0; }
 .cookie-actions button { min-height: 34px; padding: 0 10px; border: 1px solid #d7e2db; border-radius: 2px; cursor: pointer; font-size: 8px; font-weight: 700; }
 .faq-assistant { position: fixed; z-index: 45; right: 20px; bottom: 20px; }
 .faq-launcher { min-height: 43px; display: flex; align-items: center; gap: 9px; padding: 0 15px; border: 1px solid #42665b; border-radius: 24px; color: #f7faf6; background: #193a3a; box-shadow: 0 8px 26px #1028232e; cursor: pointer; font-size: 10px; font-weight: 600; }
-.faq-launcher img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+.faq-launcher svg { width: 20px; height: 20px; flex: 0 0 auto; }
 .faq-panel { position: absolute; right: 0; bottom: 54px; width: min(365px, calc(100vw - 32px)); padding: 18px; border: 1px solid #d5e0d8; border-radius: 5px; background: #fffefa; box-shadow: 0 15px 55px #10282330; }
 .faq-panel-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .faq-title { display: flex; align-items: center; gap: 10px; }
-.faq-title > img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.faq-title > svg { width: 36px; height: 36px; flex: 0 0 auto; }
 .faq-title > div { display: grid; gap: 7px; }
 .faq-panel-head strong { color: var(--ink); font-family: var(--serif); font-size: 21px; font-weight: 400; }
 .faq-panel-head > button { border: 0; color: #728078; background: transparent; cursor: pointer; font-size: 20px; }

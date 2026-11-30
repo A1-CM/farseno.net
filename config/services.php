@@ -44,7 +44,6 @@ return [
     'groq' => [
         'api_key' => env('GROQ_API_KEY'),
         'chat_model' => env('GROQ_CHAT_MODEL', 'openai/gpt-oss-20b'),
-        'chat_icon' => env('FARSENO_CHAT_ICON', '/favicon.svg'),
     ],
 
     'slack' => [
