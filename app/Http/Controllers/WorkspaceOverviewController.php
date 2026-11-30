@@ -8,8 +8,10 @@ use App\Models\EnvironmentalEvent;
 use App\Models\ForecastRecord;
 use App\Models\Location;
 use App\Models\WeatherObservation;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class WorkspaceOverviewController extends WorkspaceController
 {
@@ -17,6 +19,21 @@ class WorkspaceOverviewController extends WorkspaceController
     {
         $organization = $this->currentOrganization($request);
         $organizationId = $organization->id;
+        $filters = $request->validate([
+            'location_id' => ['nullable', 'integer', Rule::exists('locations', 'id')->where(fn (QueryBuilder $query) => $query->where('organization_id', $organizationId))],
+            'from_date' => ['nullable', 'date'],
+            'to_date' => ['nullable', 'date', 'after_or_equal:from_date'],
+        ]);
+        $observations = WeatherObservation::query()
+            ->forOrganization($organizationId)
+            ->when($filters['location_id'] ?? null, fn ($query, int $locationId) => $query->where('location_id', $locationId))
+            ->when($filters['from_date'] ?? null, fn ($query, string $date) => $query->whereDate('observed_at', '>=', $date))
+            ->when($filters['to_date'] ?? null, fn ($query, string $date) => $query->whereDate('observed_at', '<=', $date));
+        $trend = (clone $observations)
+            ->selectRaw('DATE(observed_at) as record_date, AVG(temperature_c) as average_temperature_c, SUM(rainfall_mm) as total_rainfall_mm')
+            ->groupByRaw('DATE(observed_at)')
+            ->orderBy('record_date')
+            ->get();
 
         return response()->json([
             'data' => [
@@ -28,12 +45,12 @@ class WorkspaceOverviewController extends WorkspaceController
                     'datasets' => ClimateDataset::query()->forOrganization($organizationId)->count(),
                     'events' => EnvironmentalEvent::query()->forOrganization($organizationId)->where('status', 'recorded')->count(),
                 ],
-                'recent_observations' => WeatherObservation::query()
-                    ->forOrganization($organizationId)
+                'recent_observations' => (clone $observations)
                     ->with('location:id,name')
                     ->orderByDesc('observed_at')
                     ->limit(5)
                     ->get(['id', 'location_id', 'observed_at', 'temperature_c', 'rainfall_mm', 'review_status', 'source_name']),
+                'trend' => $trend,
                 'recent_events' => EnvironmentalEvent::query()
                     ->forOrganization($organizationId)
                     ->with('location:id,name')

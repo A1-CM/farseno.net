@@ -219,6 +219,15 @@ class WorkspaceRecordsTest extends TestCase
             ->assertJsonPath('data.counts.observations', 1)
             ->assertJsonCount(1, 'data.recent_observations');
 
+        $this->actingAs($user)->getJson('/workspace/overview?location_id='.$location->id.'&from_date=2026-06-14&to_date=2026-06-14')
+            ->assertOk()
+            ->assertJsonCount(1, 'data.trend')
+            ->assertJsonPath('data.trend.0.record_date', '2026-06-14');
+
+        $this->actingAs($user)->getJson('/workspace/overview?location_id='.$otherLocation->id)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['location_id']);
+
         $this->actingAs($user)->getJson('/workspace/activity')
             ->assertOk()
             ->assertJsonPath('data.0.summary', 'Added an observation')

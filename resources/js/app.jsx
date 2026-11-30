@@ -416,6 +416,9 @@ function DashboardPage() {
     const [viewer, setViewer] = useState(null);
     const [overview, setOverview] = useState(null);
     const [activity, setActivity] = useState([]);
+    const [locations, setLocations] = useState([]);
+    const [filters, setFilters] = useState({ location_id: '', from_date: '', to_date: '' });
+    const [filterDraft, setFilterDraft] = useState({ location_id: '', from_date: '', to_date: '' });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -428,18 +431,31 @@ function DashboardPage() {
                 }
                 setViewer(result.user);
                 return Promise.all([
-                    fetch('/workspace/overview', { headers: { 'Accept': 'application/json' } }).then((response) => response.ok ? response.json() : null),
                     fetch('/workspace/activity?per_page=8', { headers: { 'Accept': 'application/json' } }).then((response) => response.ok ? response.json() : null),
+                    fetch('/workspace/locations?per_page=100', { headers: { 'Accept': 'application/json' } }).then((response) => response.ok ? response.json() : null),
                 ]);
             })
             .then((results) => {
                 if (!results) return;
-                setOverview(results[0]?.data ?? null);
-                setActivity(results[1]?.data ?? []);
+                setActivity(results[0]?.data ?? []);
+                setLocations(results[1]?.data ?? []);
             })
             .catch(() => setViewer(null))
             .finally(() => setLoading(false));
     }, []);
+
+    useEffect(() => {
+        const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+        fetch(`/workspace/overview?${query}`, { headers: { 'Accept': 'application/json' } })
+            .then((response) => response.ok ? response.json() : null)
+            .then((result) => setOverview(result?.data ?? null))
+            .catch(() => setOverview(null));
+    }, [filters]);
+
+    function applyFilters(event) {
+        event.preventDefault();
+        setFilters({ ...filterDraft });
+    }
 
     async function logout() {
         await fetch('/logout', {
@@ -454,10 +470,11 @@ function DashboardPage() {
 
     return (
         <main className="workspace-page">
-            <aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a className="workspace-current" href="/dashboard">Overview</a><span className="workspace-label">DATA RECORDS</span><a href="/workspace/locations">Locations</a><a href="/workspace/observations">Observations</a><a href="/workspace/forecasts">Forecast records</a><a href="/workspace/climate-datasets">Climate datasets</a><a href="/workspace/climate-measurements">Measurements</a><a href="/workspace/environmental-events">Environmental events</a><span className="workspace-label">HISTORY</span><a href="/workspace/activity">Activity history</a><button onClick={logout}>Sign out <Arrow diagonal /></button></aside>
+            <aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a className="workspace-current" href="/dashboard">Overview</a><span className="workspace-label">DATA RECORDS</span>{Object.entries(recordPages).map(([key, item]) => <a href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<span className="workspace-label">HISTORY</span><a href="/dashboard/activity">Activity history</a><button onClick={logout}>Sign out <Arrow diagonal /></button></aside>
             <section className="workspace-main">
                 <div className="workspace-top"><div><span className="workspace-overline">YOUR ORGANIZATION</span><strong>{loading ? 'Loading workspace…' : overview?.organization || viewer?.organization || 'Farseno workspace'}</strong></div><div className="workspace-avatar">{viewer?.name?.slice(0, 1)?.toUpperCase() || 'F'}</div></div>
                 <div className="workspace-welcome"><SectionEyebrow>Weather and climate workspace</SectionEyebrow><h1>{viewer ? `Welcome, ${viewer.name.split(' ')[0]}.` : 'Your workspace is ready.'}</h1><p>Farseno brings your organization’s locations, weather observations, climate records, and environmental events into one place.</p></div>
+                <form className="workspace-filters" onSubmit={applyFilters}><label>Location<select value={filterDraft.location_id} onChange={(event) => setFilterDraft({ ...filterDraft, location_id: event.target.value })}><option value="">All locations</option>{locations.map((location) => <option value={location.id} key={location.id}>{location.name}</option>)}</select></label><label>From<input type="date" value={filterDraft.from_date} onChange={(event) => setFilterDraft({ ...filterDraft, from_date: event.target.value })} /></label><label>To<input type="date" value={filterDraft.to_date} onChange={(event) => setFilterDraft({ ...filterDraft, to_date: event.target.value })} /></label><button className="button button-dark" type="submit">Apply filters</button></form>
                 <div className="workspace-stats">{[
                     ['Active locations', overview?.counts?.locations],
                     ['Observations', overview?.counts?.observations],
@@ -466,10 +483,11 @@ function DashboardPage() {
                     ['Open events', overview?.counts?.events],
                 ].map(([label, count]) => <article className="workspace-stat" key={label}><span>{label}</span><strong>{count ?? '—'}</strong></article>)}</div>
                 <div className="workspace-panels">
-                    <section className="workspace-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">LATEST RECORDS</span><h2>Weather observations</h2></div><a href="/workspace/observations">View records ↗</a></div>
+                    <section className="workspace-panel workspace-trend-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">OBSERVATION HISTORY</span><h2>Temperature and rainfall</h2></div><span className="trend-unit">Daily records</span></div>{overview?.trend?.length ? <div className="trend-grid"><div className="trend-legend"><span><i className="trend-dot temp-dot" />Average temperature · °C</span><span><i className="trend-dot rain-dot" />Rainfall total · mm</span></div><div className="trend-bars" role="img" aria-label="Daily temperature and rainfall values for the selected filters">{overview.trend.slice(-30).map((point) => { const data = overview.trend.slice(-30); const rain = Math.max(0, Number(point.total_rainfall_mm || 0)); const temp = Number(point.average_temperature_c || 0); const rainScale = Math.max(...data.map((item) => Number(item.total_rainfall_mm || 0)), 1); const tempScale = Math.max(...data.map((item) => Math.abs(Number(item.average_temperature_c || 0))), 1); return <div className="trend-day" title={`${point.record_date}: ${temp.toFixed(1)}°C average, ${rain.toFixed(1)} mm rainfall`} key={point.record_date}><div className="trend-bars-pair"><i className="trend-temp-bar" style={{ height: `${Math.max(4, Math.abs(temp) / tempScale * 100)}%` }} /><i className="trend-rain-bar" style={{ height: `${Math.max(3, rain / rainScale * 100)}%` }} /></div><span>{point.record_date.slice(5)}</span></div>; })}</div></div> : <p className="workspace-quiet">Add observations with temperature or rainfall values to see trends for the selected range.</p>}</section>
+                    <section className="workspace-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">LATEST RECORDS</span><h2>Weather observations</h2></div><a href="/dashboard/observations">View records ↗</a></div>
                         {overview?.recent_observations?.length ? <div className="workspace-record-list">{overview.recent_observations.map((record) => <article key={record.id}><div><strong>{record.location?.name || 'Location'}</strong><span>{new Date(record.observed_at).toLocaleString()} · {record.source_name || 'Source not recorded'}</span></div><div className="workspace-record-value">{record.temperature_c != null ? `${record.temperature_c}°C` : '—'}<small>{record.review_status}</small></div></article>)}</div> : <p className="workspace-quiet">No observations yet. Add a location, then record your first reading.</p>}
                     </section>
-                    <section className="workspace-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">TEAM HISTORY</span><h2>Recent activity</h2></div><a href="/workspace/activity">Full history ↗</a></div>
+                    <section className="workspace-panel"><div className="workspace-panel-heading"><div><span className="workspace-overline">TEAM HISTORY</span><h2>Recent activity</h2></div><a href="/dashboard/activity">Full history ↗</a></div>
                         {activity.length ? <div className="workspace-record-list">{activity.map((entry) => <article key={entry.id}><div><strong>{entry.summary}</strong><span>{entry.actor?.name || 'Workspace'} · {new Date(entry.occurred_at).toLocaleString()}</span></div></article>)}</div> : <p className="workspace-quiet">Changes to locations and weather records will appear here.</p>}
                     </section>
                 </div>
