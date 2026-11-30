@@ -860,6 +860,7 @@ function DashboardPage() {
             <section className="workspace-main">
                 <div className="workspace-top"><div><span className="workspace-overline">YOUR ORGANIZATION</span><strong>{loading ? 'Loading workspace…' : overview?.organization || viewer?.organization || 'Farseno workspace'}</strong></div><div className="workspace-avatar">{viewer?.name?.slice(0, 1)?.toUpperCase() || 'F'}</div></div>
                 <div className="workspace-welcome"><SectionEyebrow>Weather and climate workspace</SectionEyebrow><h1>{viewer ? `Welcome, ${viewer.name.split(' ')[0]}.` : 'Your workspace is ready.'}</h1><p>Farseno brings your organization’s locations, weather observations, climate records, and environmental events into one place.</p></div>
+                <AssistantPreview title="A sample observation review" message="Demo suggestion: compare records with the same observation window and unit before reading a trend across locations." type="observations" note="Illustrative assistant panel. This text is static demo content, not AI analysis or weather guidance." />
                 <form className="workspace-filters" onSubmit={applyFilters}><label>Location<select value={filterDraft.location_id} onChange={(event) => setFilterDraft({ ...filterDraft, location_id: event.target.value })}><option value="">All locations</option>{locations.map((location) => <option value={location.id} key={location.id}>{location.name}</option>)}</select></label><label>From<input type="date" value={filterDraft.from_date} onChange={(event) => setFilterDraft({ ...filterDraft, from_date: event.target.value })} /></label><label>To<input type="date" value={filterDraft.to_date} onChange={(event) => setFilterDraft({ ...filterDraft, to_date: event.target.value })} /></label><button className="button button-dark" type="submit">Apply filters</button></form>
                 <div className="workspace-stats">{[
                     ['Active locations', overview?.counts?.locations],
@@ -892,8 +893,74 @@ const recordPages = {
     'environmental-events': { title: 'Environmental events', endpoint: '/workspace/environmental-events', fields: [['location_id', 'Location', 'location_optional'], ['title', 'Title'], ['category', 'Category'], ['description', 'Description', 'textarea'], ['severity', 'Severity', 'severity'], ['started_at', 'Started at', 'datetime'], ['ended_at', 'Ended at', 'datetime'], ['source_name', 'Source'], ['source_reference', 'Source reference']], columns: ['title', 'category', 'location.name', 'severity', 'started_at', 'status'] },
 };
 
+const recordPageDetails = {
+    locations: { eyebrow: 'Spatial registry', intro: 'Maintain the places behind your environmental records, including coordinates, time zones, and team notes.', insightTitle: 'Location readiness check', insight: 'Demo suggestion: confirm that each site has a clear name, coordinate pair, and local time zone before comparing its records.', type: 'locations' },
+    observations: { eyebrow: 'Field observations', intro: 'Review measured values with the location, observation time, units, source, and review status attached.', insightTitle: 'Observation review prompt', insight: 'Demo suggestion: compare like-for-like observation windows and units, then check source notes before describing a trend.', type: 'observations' },
+    forecasts: { eyebrow: 'Forecast register', intro: 'Track forecast material supplied by your team or partners, including its valid period, source, and review status.', insightTitle: 'Forecast record checklist', insight: 'Demo suggestion: confirm the forecast source, issue time, and valid period. Atlas stores records; it does not generate forecasts.', type: 'forecasts' },
+    'climate-datasets': { eyebrow: 'Dataset catalogue', intro: 'Describe each dataset’s provider, coverage period, source reference, and known limitations before adding measurements.', insightTitle: 'Dataset coverage prompt', insight: 'Demo suggestion: record the dataset period and source version so later summaries can be traced to the material used.', type: 'datasets' },
+    'climate-measurements': { eyebrow: 'Measurement review', intro: 'Connect individual climate values to their dataset, location, timestamp, measurement type, and unit.', insightTitle: 'Measurement consistency check', insight: 'Demo suggestion: verify that measurement type and unit match before combining values in a report or chart.', type: 'measurements' },
+    'environmental-events': { eyebrow: 'Event log', intro: 'Document environmental events with a category, location, time window, source, and clear status.', insightTitle: 'Event timeline prompt', insight: 'Demo suggestion: keep the event start time, location, source, and severity definition together when preparing a summary.', type: 'events' },
+};
+
+function AssistantPreview({ title, message, type = 'observations', note = 'Static demonstration only. No model is called; this is not operational guidance.' }) {
+    let art;
+    if (type === 'locations') art = <div className="showcase-map-points"><i /><i /><i /><i /></div>;
+    else if (type === 'forecasts') art = <div className="showcase-timeline"><i /><i /><i /></div>;
+    else if (type === 'datasets') art = <div className="showcase-catalog"><i /><i /><i /></div>;
+    else if (type === 'measurements') art = <div className="showcase-measurements"><i>°C</i><i>mm</i><i>m/s</i></div>;
+    else if (type === 'events') art = <div className="showcase-events"><i /><i /><i /></div>;
+    else art = <div className="showcase-bars"><i /><i /><i /><i /><i /><i /></div>;
+
+    return <section className={`records-showcase records-showcase-${type}`} aria-label="Farseno assistant demonstration"><div className="records-showcase-copy"><div className="records-showcase-head"><span>Atlas Assist · Demo</span><span className="demo-badge">SIMULATED</span></div><h2>{title}</h2><p>{message}</p><small>{note}</small></div><div className="records-showcase-art" aria-hidden="true">{art}</div></section>;
+}
+
+function RecordsPageVisualization({ section, rows }) {
+    let content;
+    let title;
+    let description;
+
+    if (section === 'locations') {
+        title = 'Coordinate coverage';
+        description = 'Locations with coordinates appear on this illustrative workspace map.';
+        const points = rows.filter((row) => row.latitude !== null && row.latitude !== undefined && row.latitude !== '' && row.longitude !== null && row.longitude !== undefined && row.longitude !== '' && Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude)));
+        const lats = points.map((row) => Number(row.latitude));
+        const lngs = points.map((row) => Number(row.longitude));
+        const latSpan = Math.max(...lats) - Math.min(...lats) || 1;
+        const lngSpan = Math.max(...lngs) - Math.min(...lngs) || 1;
+        content = points.length ? <div className="records-coverage-map" role="img" aria-label={`${points.length} saved locations plotted by coordinates`}>{points.slice(0, 30).map((point) => <i key={point.id} title={point.name} style={{ left: `${12 + ((Number(point.longitude) - Math.min(...lngs)) / lngSpan) * 76}%`, top: `${12 + (1 - (Number(point.latitude) - Math.min(...lats)) / latSpan) * 76}%` }} />)}</div> : <p className="records-visual-empty">Add latitude and longitude to locations to plot them here.</p>;
+    } else if (section === 'observations') {
+        title = 'Recent observation pattern';
+        description = 'Bars use the latest saved temperature values in this workspace.';
+        const values = rows.slice(0, 14).reverse().filter((row) => row.temperature_c !== null && row.temperature_c !== undefined);
+        const max = Math.max(...values.map((row) => Number(row.temperature_c)), 1);
+        content = values.length ? <div className="records-observation-bars">{values.map((row) => <div key={row.id} title={`${row.location?.name || 'Location'} · ${row.temperature_c} °C`}><i style={{ height: `${Math.max(8, (Number(row.temperature_c) / max) * 100)}%` }} /><span>{row.location?.name || new Date(row.observed_at).toLocaleDateString()}</span></div>)}</div> : <p className="records-visual-empty">Saved temperature values will appear here for a quick scan.</p>;
+    } else if (section === 'forecasts') {
+        title = 'Forecast record timeline';
+        description = 'Review the periods and sources your organization has recorded.';
+        content = rows.length ? <div className="records-timeline-list">{rows.slice(0, 4).map((row) => <article key={row.id}><i /><div><strong>{row.title}</strong><span>{row.location?.name || 'Location not linked'} · {row.period_start} – {row.period_end}</span></div><b>{row.status || 'Recorded'}</b></article>)}</div> : <p className="records-visual-empty">Forecast records supplied by your team or partners will appear here. Atlas does not generate forecasts.</p>;
+    } else if (section === 'climate-datasets') {
+        title = 'Dataset catalogue';
+        description = 'A compact view of dataset coverage and source status.';
+        content = rows.length ? <div className="records-dataset-grid">{rows.slice(0, 3).map((row) => <article key={row.id}><span>{row.status || 'Catalogued'}</span><strong>{row.name}</strong><small>{row.period_start || 'Start not set'} → {row.period_end || 'End not set'}</small></article>)}</div> : <p className="records-visual-empty">Add a dataset with its source and coverage dates to build your catalogue.</p>;
+    } else if (section === 'climate-measurements') {
+        title = 'Measurement mix';
+        description = 'A quick breakdown of the measurement types currently in this list.';
+        const grouped = rows.reduce((result, row) => { const key = row.measurement_type || 'Other'; result[key] = (result[key] || 0) + 1; return result; }, {});
+        const groups = Object.entries(grouped).slice(0, 6);
+        const max = Math.max(...groups.map(([, count]) => count), 1);
+        content = groups.length ? <div className="records-measurement-list">{groups.map(([name, count]) => <div key={name}><span>{name.replaceAll('_', ' ')}</span><i><b style={{ width: `${(count / max) * 100}%` }} /></i><strong>{count}</strong></div>)}</div> : <p className="records-visual-empty">Saved values will group here by measurement type.</p>;
+    } else {
+        title = 'Event timeline';
+        description = 'Follow recorded events by date, category, and review status.';
+        content = rows.length ? <div className="records-timeline-list records-event-list">{rows.slice(0, 4).map((row) => <article key={row.id}><i /><div><strong>{row.title}</strong><span>{row.category} · {row.location?.name || 'Location not linked'}</span></div><b>{row.started_at ? new Date(row.started_at).toLocaleDateString() : 'Date not set'}</b></article>)}</div> : <p className="records-visual-empty">Recorded environmental events will be arranged here by their start date.</p>;
+    }
+
+    return <section className={`records-focus records-focus-${section}`}><div className="records-focus-heading"><div><span className="workspace-overline">WORKSPACE VIEW</span><h2>{title}</h2></div><p>{description}</p></div>{content}</section>;
+}
+
 function WorkspaceRecordsPage({ section }) {
     const config = recordPages[section];
+    const pageDetails = recordPageDetails[section];
     const [rows, setRows] = useState([]);
     const [locations, setLocations] = useState([]);
     const [datasets, setDatasets] = useState([]);
@@ -968,7 +1035,7 @@ function WorkspaceRecordsPage({ section }) {
         return value === null || value === undefined || value === '' ? '—' : String(value);
     }
 
-    return <main className="workspace-page"><aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a href="/dashboard">Overview</a>{Object.entries(recordPages).map(([key, item]) => <a className={key === section ? 'workspace-current' : ''} href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<a href="/dashboard/activity">Activity history</a><a className="workspace-sidebar-exit" href="/">Back to site ↗</a></aside><section className="workspace-main"><div className="workspace-top"><div><span className="workspace-overline">FARSENO WORKSPACE</span><strong>{config.title}</strong></div><a href="/dashboard">Overview ↗</a></div><div className="records-heading"><SectionEyebrow>Organization records</SectionEyebrow><h1>{config.title}</h1><p>Records and sources are private to your organization. Values are stored as entered with their source details.</p></div><div className="records-layout"><form className="records-form" onSubmit={submit}><span className="workspace-overline">ADD A RECORD</span><div className="records-form-fields">{config.fields.map(fieldControl)}</div><button className="button button-dark" disabled={busy} type="submit">{busy ? 'Saving…' : 'Save record'} <Arrow /></button>{message && <p className="records-message" role="status">{message}</p>}</form><section className="records-table-wrap"><div className="workspace-panel-heading"><div><span className="workspace-overline">LATEST ENTRIES</span><h2>{rows.length} shown</h2></div><button className="records-refresh" onClick={() => loadRows().catch((error) => setMessage(error.message))}>Refresh</button></div><div className="records-table-scroll"><table className="records-table"><thead><tr>{config.columns.map((column) => <th key={column}>{column.replace('.', ' · ').replaceAll('_', ' ')}</th>)}</tr></thead><tbody>{rows.map((row) => <tr key={row.id}>{config.columns.map((column) => <td key={column}>{cell(row, column)}</td>)}</tr>)}{!rows.length && <tr><td colSpan={config.columns.length} className="records-no-data">No records have been added.</td></tr>}</tbody></table></div></section></div><div className="workspace-footer"><a href="/dashboard">← Back to overview</a><span>Organization data stays scoped to this workspace</span></div></section></main>;
+    return <main className="workspace-page"><aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a href="/dashboard">Overview</a>{Object.entries(recordPages).map(([key, item]) => <a className={key === section ? 'workspace-current' : ''} href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<a href="/dashboard/activity">Activity history</a><a className="workspace-sidebar-exit" href="/">Back to site ↗</a></aside><section className="workspace-main"><div className="workspace-top"><div><span className="workspace-overline">FARSENO WORKSPACE · {pageDetails.eyebrow.toUpperCase()}</span><strong>{config.title}</strong></div><a href="/dashboard">Overview ↗</a></div><div className="records-heading"><SectionEyebrow>{pageDetails.eyebrow}</SectionEyebrow><h1>{config.title}</h1><p>{pageDetails.intro}</p></div><AssistantPreview title={pageDetails.insightTitle} message={pageDetails.insight} type={pageDetails.type} note="Static sample assistant output and illustration only. It is not generated, forecast data, or decision guidance." /><RecordsPageVisualization section={section} rows={rows} /><div className="records-layout"><form className="records-form" onSubmit={submit}><span className="workspace-overline">ADD A RECORD</span><div className="records-form-fields">{config.fields.map(fieldControl)}</div><button className="button button-dark" disabled={busy} type="submit">{busy ? 'Saving…' : 'Save record'} <Arrow /></button>{message && <p className="records-message" role="status">{message}</p>}</form><section className="records-table-wrap"><div className="workspace-panel-heading"><div><span className="workspace-overline">LATEST ENTRIES</span><h2>{rows.length} shown</h2></div><button className="records-refresh" onClick={() => loadRows().catch((error) => setMessage(error.message))}>Refresh</button></div><div className="records-table-scroll"><table className="records-table"><thead><tr>{config.columns.map((column) => <th key={column}>{column.replace('.', ' · ').replaceAll('_', ' ')}</th>)}</tr></thead><tbody>{rows.map((row) => <tr key={row.id}>{config.columns.map((column) => <td key={column}>{cell(row, column)}</td>)}</tr>)}{!rows.length && <tr><td colSpan={config.columns.length} className="records-no-data">No records have been added.</td></tr>}</tbody></table></div></section></div><div className="workspace-footer"><a href="/dashboard">← Back to overview</a><span>Organization data stays scoped to this workspace</span></div></section></main>;
 }
 
 function ActivityHistoryPage() {
@@ -983,7 +1050,7 @@ function ActivityHistoryPage() {
             })
             .catch((error) => setMessage(error.message));
     }, []);
-    return <main className="workspace-page"><aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a href="/dashboard">Overview</a>{Object.entries(recordPages).map(([key, item]) => <a href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<a className="workspace-current" href="/dashboard/activity">Activity history</a></aside><section className="workspace-main"><div className="workspace-top"><div><span className="workspace-overline">FARSENO WORKSPACE</span><strong>Activity history</strong></div><a href="/dashboard">Overview ↗</a></div><div className="records-heading"><SectionEyebrow>Organization audit trail</SectionEyebrow><h1>Activity history</h1><p>Recent additions, updates, and removals recorded for this organization.</p></div><section className="records-table-wrap"><div className="records-table-scroll"><table className="records-table"><thead><tr><th>Activity</th><th>Team member</th><th>Event</th><th>Time</th></tr></thead><tbody>{entries.map((entry) => <tr key={entry.id}><td>{entry.summary}</td><td>{entry.actor?.name || 'Workspace'}</td><td>{entry.event}</td><td>{new Date(entry.occurred_at).toLocaleString()}</td></tr>)}{!entries.length && <tr><td colSpan="4" className="records-no-data">{message || 'No activity has been recorded yet.'}</td></tr>}</tbody></table></div></section><div className="workspace-footer"><a href="/dashboard">← Back to overview</a><span>Organization data stays scoped to this workspace</span></div></section></main>;
+    return <main className="workspace-page"><aside className="workspace-sidebar"><Brand light /><span className="workspace-label">WORKSPACE</span><a href="/dashboard">Overview</a>{Object.entries(recordPages).map(([key, item]) => <a href={`/dashboard/${key}`} key={key}>{item.title}</a>)}<a className="workspace-current" href="/dashboard/activity">Activity history</a></aside><section className="workspace-main"><div className="workspace-top"><div><span className="workspace-overline">FARSENO WORKSPACE · HISTORY</span><strong>Activity history</strong></div><a href="/dashboard">Overview ↗</a></div><div className="records-heading"><SectionEyebrow>Organization audit trail</SectionEyebrow><h1>Activity history</h1><p>Review additions, updates, and removals recorded for this organization.</p></div><AssistantPreview title="A sample change review" message="Demo suggestion: check the actor, event time, and source record together when reviewing a change." type="events" note="Static sample assistant output only. No AI model is connected to this dashboard panel." /><section className="records-table-wrap"><div className="workspace-panel-heading"><div><span className="workspace-overline">RECENT ORGANIZATION CHANGES</span><h2>{entries.length} activities</h2></div></div><div className="records-table-scroll"><table className="records-table"><thead><tr><th>Activity</th><th>Team member</th><th>Event</th><th>Time</th></tr></thead><tbody>{entries.map((entry) => <tr key={entry.id}><td>{entry.summary}</td><td>{entry.actor?.name || 'Workspace'}</td><td>{entry.event}</td><td>{new Date(entry.occurred_at).toLocaleString()}</td></tr>)}{!entries.length && <tr><td colSpan="4" className="records-no-data">{message || 'No activity has been recorded yet.'}</td></tr>}</tbody></table></div></section><div className="workspace-footer"><a href="/dashboard">← Back to overview</a><span>Organization data stays scoped to this workspace</span></div></section></main>;
 }
 
 function FarsenoChatIcon() {
