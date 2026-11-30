@@ -632,6 +632,30 @@ function CookieConsent() {
     );
 }
 
+function FaqAssistant() {
+    const [open, setOpen] = useState(false);
+    const [question, setQuestion] = useState('');
+    const [answer, setAnswer] = useState('');
+
+    function respond(text) {
+        const normalized = text.toLowerCase();
+        setQuestion(text);
+        if (/forecast|predict|alert|satellite|station/.test(normalized)) {
+            setAnswer('Farseno helps teams organize forecast records and environmental data they provide. It does not currently generate operational forecasts, connect to live stations or satellites, or send severe-weather alerts.');
+        } else if (/price|pricing|plan|cost|checkout|pay|subscription/.test(normalized)) {
+            setAnswer('Farseno is preparing subscription options. Plan limits, prices, and checkout are not published yet. Contact the team to discuss an institutional or early-access arrangement.');
+        } else if (/account|sign.?up|register|google|login|sign.?in/.test(normalized)) {
+            setAnswer('Workspace registration is currently closed while the product is prepared. Existing accounts can sign in, and Google sign-in will appear when credentials are configured. Contact the team to request early access.');
+        } else if (/data|observation|climate|location|event|workspace/.test(normalized)) {
+            setAnswer('Farseno is a shared workspace for organizations to organize locations, weather observations, forecast records, climate datasets, and environmental events with their sources and history.');
+        } else {
+            setAnswer('I can answer questions about Farseno’s workspace, account access, and plans. For anything else, the team can help through the contact page.');
+        }
+    }
+
+    return <div className="faq-assistant"><button className="faq-launcher" type="button" aria-expanded={open} onClick={() => setOpen(!open)}><span>✳</span>{open ? 'Close guide' : 'Ask Farseno'}</button>{open && <section className="faq-panel" aria-label="Farseno public FAQ assistant"><div className="faq-panel-head"><div><span className="workspace-overline">FARSENO GUIDE</span><strong>How can we help?</strong></div><button type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>×</button></div><p className="faq-disclosure">Answers use published Farseno information. This guide does not access your records.</p><div className="faq-prompts"><button type="button" onClick={() => respond('Does Farseno make forecasts?')}>Does Farseno make forecasts?</button><button type="button" onClick={() => respond('What does the workspace include?')}>What can I organize?</button><button type="button" onClick={() => respond('What are the plans and pricing?')}>Plans and pricing</button></div>{question && <div className="faq-response" aria-live="polite"><strong>{question}</strong><p>{answer}</p><a href="/contact">Talk to the team ↗</a></div>}<form className="faq-input" onSubmit={(event) => { event.preventDefault(); if (question.trim()) respond(question.trim()); }}><input aria-label="Ask a question about Farseno" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about Farseno…" /><button type="submit" aria-label="Send question">↗</button></form></section>}</div>;
+}
+
 function Footer() {
     return (
         <footer className="site-footer">
@@ -685,7 +709,7 @@ function App() {
 
     if (path.startsWith('/dashboard')) return page;
 
-    return <><Header />{page}<Footer /><CookieConsent /></>;
+    return <><Header />{page}<Footer /><CookieConsent /><FaqAssistant /></>;
 }
 
 createRoot(document.getElementById('app')).render(<App />);
