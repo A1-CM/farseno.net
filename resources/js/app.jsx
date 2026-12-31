@@ -204,7 +204,7 @@ const blogArticles = {
 };
 
 function Brand({ light = false }) {
-    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home"><span className="brand-mark-window"><img src="/images/farseno/logo-source.webp" alt="" /></span></a>;
+    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home"><img className="brand-logo-image" src="/images/farseno/logo-source.webp" alt="Farseno" /></a>;
 }
 
 function Header() {

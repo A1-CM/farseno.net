@@ -605,9 +605,8 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 /* Farseno brand artwork and page imagery */
-.brand { display: inline-flex; align-items: center; width: 40px; height: 40px; }
-.brand-mark-window { position: relative; display: block; width: 34px; height: 34px; flex: 0 0 34px; overflow: hidden; }
-.brand-mark-window img { position: absolute; top: -47%; left: -4%; width: 300%; max-width: none; height: auto; }
+.brand { position: relative; display: block; width: 165px; height: 50px; overflow: hidden; flex: 0 0 165px; }
+.brand-logo-image { position: absolute; top: -30px; left: 0; display: block; width: 165px; max-width: none; height: auto; }
 .home-hero-image { display: block; width: min(100%, 590px); aspect-ratio: 1; justify-self: end; object-fit: contain; }
 .product-hero-image { display: block; width: 100%; max-height: 510px; object-fit: contain; }
 .product-hero-visual { display: grid; align-content: center; gap: 12px; }
@@ -617,9 +616,8 @@ h1, h2, h3, p { margin-top: 0; }
 .interior-hero-visual > img { display: block; width: 100%; max-height: 400px; object-fit: contain; }
 
 @media (max-width: 720px) {
-    .brand { width: 34px; height: 34px; }
-    .brand-mark-window { width: 34px; height: 34px; flex-basis: 34px; }
-    .brand-mark-window img { width: 300%; }
+    .brand { width: 132px; height: 40px; flex-basis: 132px; }
+    .brand-logo-image { top: -24px; width: 132px; }
     .home-hero-image { width: min(100%, 520px); justify-self: center; }
     .product-hero-image { max-height: 400px; }
     .product-hero-visual .product-hero-image { max-height: 270px; }
