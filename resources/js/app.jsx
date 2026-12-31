@@ -204,7 +204,7 @@ const blogArticles = {
 };
 
 function Brand({ light = false }) {
-    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home">farseno<span>.</span></a>;
+    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home"><span className="brand-mark-window"><img src="/images/farseno/logo-source.webp" alt="" /></span><span className="brand-wordmark">farseno<span>.</span></span></a>;
 }
 
 function Header() {
@@ -307,7 +307,7 @@ function HomePage() {
                         </div>
                         <p className="hero-note"><span className="note-mark">✳</span> Built for researchers, planners, and teams working with weather data.</p>
                     </div>
-                    <ClimateGraphic />
+                    <img className="home-hero-image" src="/images/farseno/hero.webp" alt="Climate analyst reviewing weather patterns and data visualizations" fetchPriority="high" />
                 </section>
 
                 <section className="trust-strip">
@@ -451,9 +451,15 @@ const pageContent = {
 };
 
 function DetailPage({ content }) {
+    const visual = content.eyebrow === 'Use cases'
+        ? { src: '/images/farseno/use-cases.webp', alt: 'Analyst reviewing climate conditions and regional data' }
+        : content.eyebrow === 'About Farseno'
+            ? { src: '/images/farseno/about.webp', alt: 'Farseno team members reviewing environmental information' }
+            : { src: '/images/farseno/platform.webp', alt: 'Weather records workspace with location and observation data' };
+
     return (
         <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>{content.eyebrow}</SectionEyebrow><h1>{content.title}</h1><p>{content.intro}</p></section>
+            <section className="interior-hero interior-hero-visual page-shell"><div className="interior-hero-copy"><SectionEyebrow>{content.eyebrow}</SectionEyebrow><h1>{content.title}</h1><p>{content.intro}</p></div><img src={visual.src} alt={visual.alt} /></section>
             <section className="interior-sections page-shell">
                 {content.sections.map(([id, title, body], index) => (
                     <article id={id} className="interior-row" key={id}><span className="feature-number">0{index + 1}</span><h2>{title}</h2><p>{body}</p></article>
@@ -492,13 +498,16 @@ function ProductPage() {
                     <div className="product-actions"><a className="button button-dark" href="/register">Create workspace <Arrow diagonal /></a><a className="text-link" href="/login">Sign in <Arrow /></a></div>
                     <span className="product-access-note">A workspace for organizations working with environmental data.</span>
                 </div>
-                <div className="product-pathway" aria-label="How Farseno Atlas organizes environmental records">
-                    <div className="pathway-heading"><span>THE RECORD, WITH ITS CONTEXT</span><span>ATLAS / 01</span></div>
-                    <div className="pathway-line" aria-hidden="true"><i /><i /><i /></div>
-                    <article className="pathway-step"><span className="pathway-index">01</span><div><strong>Start with a place</strong><p>Location · coordinates · category</p></div><span className="pathway-symbol">⌖</span></article>
-                    <article className="pathway-step"><span className="pathway-index">02</span><div><strong>Add the record</strong><p>Measurement · time · source</p></div><span className="pathway-symbol">＋</span></article>
-                    <article className="pathway-step"><span className="pathway-index">03</span><div><strong>Keep it reviewable</strong><p>History · status · team context</p></div><span className="pathway-symbol">↗</span></article>
-                    <div className="pathway-foot"><span>ORGANIZATION WORKSPACE</span><span>PLACE <i /> TIME <i /> SOURCE</span></div>
+                <div className="product-hero-visual">
+                    <img className="product-hero-image" src="/images/farseno/platform.webp" alt="Farseno Atlas workspace showing weather records, trends, locations, and recent observations" />
+                    <div className="product-pathway" aria-label="How Farseno Atlas organizes environmental records">
+                        <div className="pathway-heading"><span>THE RECORD, WITH ITS CONTEXT</span><span>ATLAS / 01</span></div>
+                        <div className="pathway-line" aria-hidden="true"><i /><i /><i /></div>
+                        <article className="pathway-step"><span className="pathway-index">01</span><div><strong>Start with a place</strong><p>Location · coordinates · category</p></div><span className="pathway-symbol">⌖</span></article>
+                        <article className="pathway-step"><span className="pathway-index">02</span><div><strong>Add the record</strong><p>Measurement · time · source</p></div><span className="pathway-symbol">＋</span></article>
+                        <article className="pathway-step"><span className="pathway-index">03</span><div><strong>Keep it reviewable</strong><p>History · status · team context</p></div><span className="pathway-symbol">↗</span></article>
+                        <div className="pathway-foot"><span>ORGANIZATION WORKSPACE</span><span>PLACE <i /> TIME <i /> SOURCE</span></div>
+                    </div>
                 </div>
             </section>
 
@@ -519,7 +528,7 @@ function ProductPage() {
                 <div className="sample-data-card"><div className="sample-data-label"><span>DEMO DATA · NOT OPERATIONAL</span><strong>Regional observation log</strong></div><div className="sample-data-table"><div className="sample-row sample-row-head"><span>Location</span><span>Observed</span><span>Temp.</span><span>Rain</span><span>Source</span></div><div className="sample-row"><strong>Matara coast</strong><span>14 Jun 2026</span><span>28.4 °C</span><span>4.2 mm</span><span>Demo station A</span></div><div className="sample-row"><strong>Kandy uplands</strong><span>14 Jun 2026</span><span>23.1 °C</span><span>8.6 mm</span><span>Demo station B</span></div><div className="sample-row"><strong>Anuradhapura</strong><span>14 Jun 2026</span><span>31.0 °C</span><span>0.0 mm</span><span>Demo station C</span></div><div className="sample-table-note">All rows are fictional samples included for interface demonstration.</div></div></div>
             </section>
 
-            <section className="technology-roadmap"><div className="page-shell technology-roadmap-inner"><div><SectionEyebrow>Future exploration</SectionEyebrow><h2>Research directions,<br /><span className="title-accent">clearly marked.</span></h2><p>Farseno may explore the NVIDIA scientific computing ecosystem as a future option for climate data workflows. No component listed here powers current forecasts.</p></div><div className="roadmap-options"><article><strong>NVIDIA Earth-2</strong><span>Potential climate-modeling foundation</span></article><article><strong>PhysicsNeMo</strong><span>Potential physics-informed modeling tools</span></article><article><strong>CUDA + RAPIDS</strong><span>Potential accelerated compute and analytics</span></article><p>PROPOSED ROADMAP · NOT CURRENTLY DEPLOYED</p></div></div></section>
+            <section className="technology-roadmap"><div className="page-shell technology-roadmap-inner"><div><SectionEyebrow>Future exploration</SectionEyebrow><h2>Research directions,<br /><span className="title-accent">clearly marked.</span></h2><p>Farseno may explore the NVIDIA scientific computing ecosystem as a future option for climate data workflows. No component listed here powers current forecasts.</p><img className="research-visual" src="/images/farseno/research.webp" alt="Research professional holding a tablet" loading="lazy" /></div><div className="roadmap-options"><article><strong>NVIDIA Earth-2</strong><span>Potential climate-modeling foundation</span></article><article><strong>PhysicsNeMo</strong><span>Potential physics-informed modeling tools</span></article><article><strong>CUDA + RAPIDS</strong><span>Potential accelerated compute and analytics</span></article><p>PROPOSED ROADMAP · NOT CURRENTLY DEPLOYED</p></div></div></section>
 
             <section className="product-governance page-shell"><SectionEyebrow>Governance by design</SectionEyebrow><h2>Keep information<br /><span className="title-accent">reviewable and traceable.</span></h2><div className="governance-points"><article><strong>Source detail</strong><p>Capture a source name and reference with each observation or dataset.</p></article><article><strong>Time and place</strong><p>Keep location, date range, units, and period attached to records.</p></article><article><strong>History</strong><p>Use review status and activity history to understand record changes.</p></article><article><strong>Team access</strong><p>Keep work within organization-scoped accounts and roles.</p></article></div></section>
 
@@ -533,7 +542,7 @@ function ProductPage() {
 function PricingPage() {
     return (
         <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>Pricing</SectionEyebrow><h1>Plans shaped around<br /><span className="title-accent">your work.</span></h1><p>Flexible monthly subscriptions for teams and institutions. Contact us to discuss plan limits, billing details and pricing for your organization.</p></section>
+            <section className="interior-hero interior-hero-visual page-shell"><div className="interior-hero-copy"><SectionEyebrow>Pricing</SectionEyebrow><h1>Plans shaped around<br /><span className="title-accent">your work.</span></h1><p>Flexible monthly subscriptions for teams and institutions. Contact us to discuss plan limits, billing details and pricing for your organization.</p></div><img src="/images/farseno/pricing.webp" alt="Climate analyst exploring global weather data" /></section>
             <section className="pricing-cards page-shell">
                 <article><span className="plan-label">FOR SMALL TEAMS</span><h2>Workspace</h2><p>Organize locations, observations, and environmental records in one shared space.</p><div className="plan-prices"><div className="plan-price-option"><span>Monthly billing</span><p><strong>$49</strong><span>per month</span></p><small>Billed monthly</small></div><div className="plan-price-option"><span>Annual billing</span><p><strong>$39</strong><span>per month</span></p><small>Billed annually at $468</small></div></div><ul><li>Location and observation management</li><li>Historical filters and dashboard summaries</li><li>Role-based team access</li></ul><a href="/contact" className="button button-dark">Discuss your needs <Arrow diagonal /></a></article>
                 <article className="plan-featured"><span className="plan-label">FOR INSTITUTIONS</span><h2>Institution</h2><p>Coordinate climate data workflows across larger teams and programs.</p><div className="plan-prices"><div className="plan-price-option"><span>Monthly billing</span><p><strong>$149</strong><span>per month</span></p><small>Billed monthly</small></div><div className="plan-price-option"><span>Annual billing</span><p><strong>$119</strong><span>per month</span></p><small>Billed annually at $1,428</small></div></div><ul><li>Everything in Workspace</li><li>Institutional onboarding</li><li>Expanded reporting requirements</li></ul><a href="/contact" className="button button-light">Contact us <Arrow diagonal /></a></article>
@@ -550,7 +559,7 @@ function BlogPage() {
 
     return (
         <main className="interior-page">
-            <section className="interior-hero page-shell"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><span className="title-accent">weather, and place.</span></h1><p>Practical guides to organizing environmental records, working across teams, and keeping the context behind a climate data point in view.</p></section>
+            <section className="interior-hero interior-hero-visual page-shell"><div className="interior-hero-copy"><SectionEyebrow>Farseno journal</SectionEyebrow><h1>Notes on data,<br /><span className="title-accent">weather, and place.</span></h1><p>Practical guides to organizing environmental records, working across teams, and keeping the context behind a climate data point in view.</p></div><img src="/images/farseno/journal.webp" alt="Weather instruments and climate data display" /></section>
             <section className="journal-topics page-shell"><div className="journal-topics-heading"><SectionEyebrow>Field notes and guides</SectionEyebrow><h2>Ideas for more<br /><span className="title-accent">useful records.</span></h2><p>Clear, practical writing for the people who collect, manage, review, and use weather and climate information.</p><span className="journal-editorial-note">Farseno editorial · 30 November 2026</span></div><div className="journal-topic-grid">{articles.map((article, index) => <article className="journal-article-card" key={article.slug}><div className="journal-card-meta"><span>{article.category}</span><span>{article.readingTime}</span></div><span className="journal-card-number">0{index + 1}</span><h3><a href={`/blog/${article.slug}`}>{article.title}</a></h3><p>{article.summary}</p><a className="journal-read-link" href={`/blog/${article.slug}`}>Read the article <Arrow /></a></article>)}</div></section>
             <section className="journal-cta"><div className="page-shell"><div><SectionEyebrow>Have a topic to suggest?</SectionEyebrow><h2>Share a question<br />from your work.</h2><p>We welcome practical questions about record quality, environmental data workflows, and responsible reporting.</p></div><a className="button button-dark" href="/contact">Suggest a topic <Arrow diagonal /></a></div></section>
         </main>
