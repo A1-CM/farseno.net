@@ -153,9 +153,8 @@ h1, h2, h3, p { margin-top: 0; }
 .stories-empty strong { color: var(--ink); font-family: var(--serif); font-size: 20px; font-weight: 400; }
 .stories-empty p { max-width: 370px; margin: 8px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .stories-empty .text-link { grid-column: 2; }
-.technology-section { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 35px; padding-block: 95px; border-bottom: 1px solid var(--line); }
-.technology-mark { width: 86px; height: 86px; display: grid; place-items: center; border: 1px solid #b7d0c4; border-radius: 50%; color: #42796b; font-family: var(--serif); font-size: 45px; }
-.technology-mark span { color: #d08c54; }
+.technology-section { display: grid; grid-template-columns: 190px 1fr auto; align-items: center; gap: 35px; padding-block: 95px; border-bottom: 1px solid var(--line); }
+.technology-visual { display: block; width: 190px; height: 190px; object-fit: contain; }
 .technology-copy h2 { margin-bottom: 16px; font-size: clamp(34px, 4vw, 48px); }
 .technology-copy > p { max-width: 530px; margin-bottom: 13px; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .proposal-label { color: #8c8270; font-size: 14px; font-weight: 700; letter-spacing: .11em; }
@@ -483,7 +482,7 @@ h1, h2, h3, p { margin-top: 0; }
     .section { padding-block: 90px; }
     .trust-inner { flex-wrap: wrap; justify-content: center; padding-block: 17px; }
     .trust-inner p { flex-basis: 100%; margin: 0; text-align: center; }
-    .technology-section { grid-template-columns: 80px 1fr; }
+    .technology-section { grid-template-columns: minmax(130px, 190px) 1fr; }
     .technology-section > .text-link { grid-column: 2; }
 }
 
@@ -552,7 +551,7 @@ h1, h2, h3, p { margin-top: 0; }
     .stories-section { grid-template-columns: 1fr; gap: 26px; padding-block: 68px; }
     .audience-section { padding-block: 72px; }
     .technology-section { grid-template-columns: 1fr; gap: 20px; padding-block: 70px; }
-    .technology-mark { width: 62px; height: 62px; font-size: 34px; }
+    .technology-visual { width: min(100%, 250px); height: auto; max-height: 250px; justify-self: center; }
     .technology-section > .text-link { grid-column: auto; }
     .cta-inner { align-items: start; flex-direction: column; }
     .cta-section { padding-block: 57px; }
@@ -606,12 +605,9 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 /* Farseno brand artwork and page imagery */
-.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 23px; letter-spacing: -.075em; }
+.brand { display: inline-flex; align-items: center; width: 40px; height: 40px; }
 .brand-mark-window { position: relative; display: block; width: 34px; height: 34px; flex: 0 0 34px; overflow: hidden; }
 .brand-mark-window img { position: absolute; top: -47%; left: -4%; width: 300%; max-width: none; height: auto; }
-.brand-wordmark { color: var(--ink); }
-.brand-wordmark > span { color: #d48a4a; }
-.brand-light .brand-wordmark { color: #f0f5f0; }
 .home-hero-image { display: block; width: min(100%, 590px); aspect-ratio: 1; justify-self: end; object-fit: contain; }
 .product-hero-image { display: block; width: 100%; max-height: 510px; object-fit: contain; }
 .product-hero-visual { display: grid; align-content: center; gap: 12px; }
@@ -619,18 +615,16 @@ h1, h2, h3, p { margin-top: 0; }
 .interior-hero-visual { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 6%; }
 .interior-hero-copy { min-width: 0; }
 .interior-hero-visual > img { display: block; width: 100%; max-height: 400px; object-fit: contain; }
-.research-visual { display: block; width: min(100%, 380px); max-height: 370px; margin: 20px auto 0; object-fit: contain; }
 
 @media (max-width: 720px) {
-    .brand { gap: 7px; font-size: 21px; }
-    .brand-mark-window { width: 30px; height: 30px; flex-basis: 30px; }
+    .brand { width: 34px; height: 34px; }
+    .brand-mark-window { width: 34px; height: 34px; flex-basis: 34px; }
     .brand-mark-window img { width: 300%; }
     .home-hero-image { width: min(100%, 520px); justify-self: center; }
     .product-hero-image { max-height: 400px; }
     .product-hero-visual .product-hero-image { max-height: 270px; }
     .interior-hero-visual { grid-template-columns: 1fr; gap: 25px; }
     .interior-hero-visual > img { max-height: 310px; }
-    .research-visual { max-height: 300px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

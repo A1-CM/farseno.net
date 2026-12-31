@@ -204,7 +204,7 @@ const blogArticles = {
 };
 
 function Brand({ light = false }) {
-    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home"><span className="brand-mark-window"><img src="/images/farseno/logo-source.webp" alt="" /></span><span className="brand-wordmark">farseno<span>.</span></span></a>;
+    return <a className={`brand${light ? ' brand-light' : ''}`} href="/" aria-label="Farseno home"><span className="brand-mark-window"><img src="/images/farseno/logo-source.webp" alt="" /></span></a>;
 }
 
 function Header() {
@@ -394,7 +394,7 @@ function HomePage() {
                 </section>
 
                 <section className="section technology-section page-shell">
-                    <div className="technology-mark">F<span>·</span></div>
+                    <img className="technology-visual" src="/images/farseno/research.webp" alt="Researcher exploring climate data and future weather intelligence" loading="lazy" />
                     <div className="technology-copy">
                         <SectionEyebrow>Researching what comes next</SectionEyebrow>
                         <h2>Exploring the future<br />of <span className="title-accent">weather intelligence.</span></h2>
@@ -528,7 +528,7 @@ function ProductPage() {
                 <div className="sample-data-card"><div className="sample-data-label"><span>DEMO DATA · NOT OPERATIONAL</span><strong>Regional observation log</strong></div><div className="sample-data-table"><div className="sample-row sample-row-head"><span>Location</span><span>Observed</span><span>Temp.</span><span>Rain</span><span>Source</span></div><div className="sample-row"><strong>Matara coast</strong><span>14 Jun 2026</span><span>28.4 °C</span><span>4.2 mm</span><span>Demo station A</span></div><div className="sample-row"><strong>Kandy uplands</strong><span>14 Jun 2026</span><span>23.1 °C</span><span>8.6 mm</span><span>Demo station B</span></div><div className="sample-row"><strong>Anuradhapura</strong><span>14 Jun 2026</span><span>31.0 °C</span><span>0.0 mm</span><span>Demo station C</span></div><div className="sample-table-note">All rows are fictional samples included for interface demonstration.</div></div></div>
             </section>
 
-            <section className="technology-roadmap"><div className="page-shell technology-roadmap-inner"><div><SectionEyebrow>Future exploration</SectionEyebrow><h2>Research directions,<br /><span className="title-accent">clearly marked.</span></h2><p>Farseno may explore the NVIDIA scientific computing ecosystem as a future option for climate data workflows. No component listed here powers current forecasts.</p><img className="research-visual" src="/images/farseno/research.webp" alt="Research professional holding a tablet" loading="lazy" /></div><div className="roadmap-options"><article><strong>NVIDIA Earth-2</strong><span>Potential climate-modeling foundation</span></article><article><strong>PhysicsNeMo</strong><span>Potential physics-informed modeling tools</span></article><article><strong>CUDA + RAPIDS</strong><span>Potential accelerated compute and analytics</span></article><p>PROPOSED ROADMAP · NOT CURRENTLY DEPLOYED</p></div></div></section>
+            <section className="technology-roadmap"><div className="page-shell technology-roadmap-inner"><div><SectionEyebrow>Future exploration</SectionEyebrow><h2>Research directions,<br /><span className="title-accent">clearly marked.</span></h2><p>Farseno may explore the NVIDIA scientific computing ecosystem as a future option for climate data workflows. No component listed here powers current forecasts.</p></div><div className="roadmap-options"><article><strong>NVIDIA Earth-2</strong><span>Potential climate-modeling foundation</span></article><article><strong>PhysicsNeMo</strong><span>Potential physics-informed modeling tools</span></article><article><strong>CUDA + RAPIDS</strong><span>Potential accelerated compute and analytics</span></article><p>PROPOSED ROADMAP · NOT CURRENTLY DEPLOYED</p></div></div></section>
 
             <section className="product-governance page-shell"><SectionEyebrow>Governance by design</SectionEyebrow><h2>Keep information<br /><span className="title-accent">reviewable and traceable.</span></h2><div className="governance-points"><article><strong>Source detail</strong><p>Capture a source name and reference with each observation or dataset.</p></article><article><strong>Time and place</strong><p>Keep location, date range, units, and period attached to records.</p></article><article><strong>History</strong><p>Use review status and activity history to understand record changes.</p></article><article><strong>Team access</strong><p>Keep work within organization-scoped accounts and roles.</p></article></div></section>
 
